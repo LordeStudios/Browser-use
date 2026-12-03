@@ -42,6 +42,17 @@ Both are closed source. This repository distributes builds and documentation onl
 
 ![Terminal with an agent session](assets/screenshots/terminal-agent.png)
 
+## Downloads
+
+| Asset | Size | Type |
+|---|---|---|
+| [Browser-use-0.5.0-setup.exe](https://github.com/LordeStudios/Browser-use/releases/download/v0.5.0/Browser-use-0.5.0-setup.exe) | 152,268,318 bytes (145.2 MB) | Windows installer, Windows 10 and 11 x64, with desktop and start menu shortcuts |
+| [Browser-use-0.5.0-portable.exe](https://github.com/LordeStudios/Browser-use/releases/download/v0.5.0/Browser-use-0.5.0-portable.exe) | 152,045,122 bytes (145.0 MB) | Windows portable build, runs without installing |
+| [lorde-browser-use-0.5.0.tgz](https://github.com/LordeStudios/Browser-use/releases/download/v0.5.0/lorde-browser-use-0.5.0.tgz) | 65,752,344 bytes (62.7 MB) | npm package with the command line, web interface and bundled browser runtime |
+| [browser-use-mobile-1.0.2.apk](https://github.com/LordeStudios/Browser-use/releases/download/mobile-v1.0.2/browser-use-mobile-1.0.2.apk) | 432 MB | Signed APK for Android 8.0 and newer, arm64 |
+
+Checksums for every asset are published with the releases in RELEASE-CHECKSUMS.txt. The APK is signed with the Lorde Studios release key, and Android asks once for permission to install from this source.
+
 ## Browser-use Mobile
 
 <p align="center">
@@ -61,11 +72,7 @@ The phone app is not a remote control for the desktop. It carries the harness it
 - **Agents and subagents**, with the same recovery and evidence behaviour as the desktop.
 - **Updates from this repository.** The app checks the release feed and offers the new build, downloads it and hands it to the system installer.
 
-| Asset | Size | Type |
-|---|---|---|
-| browser-use-mobile-1.0.2.apk | 432 MB | Signed APK for Android 8.0 and newer, arm64 |
-
-Download it from the [mobile release](https://github.com/LordeStudios/Browser-use/releases/tag/mobile-v1.0.2). The APK is signed with the Lorde Studios release key. Android will ask once for permission to install from this source.
+Download the APK from the table at the top of this page.
 
 ## Install from npm
 
@@ -81,18 +88,6 @@ browser-use doctor       # check node, browser and GUI status
 ```
 
 The package is self contained and does not install Electron. The desktop application below is a separate Windows build.
-
-## Download the desktop app
-
-Windows 10 and 11, x64.
-
-| Asset | Size | Type |
-|---|---|---|
-| Browser-use-0.5.0-setup.exe | 152,268,318 bytes (145.2 MB) | NSIS installer with desktop and start menu shortcuts |
-| Browser-use-0.5.0-portable.exe | 152,045,122 bytes (145.0 MB) | Portable build, runs without installing |
-| lorde-browser-use-0.5.0.tgz | 65,752,344 bytes (62.7 MB) | npm package with the command line, web interface and bundled browser runtime |
-
-SHA-256 checksums are published with the release in RELEASE-CHECKSUMS.txt.
 
 ## Features
 
