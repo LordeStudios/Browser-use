@@ -7,20 +7,24 @@
 <h1 align="center">Browser-use</h1>
 
 <p align="center">
-  A visible desktop browser and agent workstation for Windows, built for coding agents, MCP clients and hands-on browser automation.
+  A visible browser and agent workstation. Desktop for Windows, and a phone app that drives any Android device including the one it runs on.
 </p>
 
 <p align="center">
-  <a href="https://github.com/LordeStudios/Browser-use/releases/latest"><img alt="Release" src="https://img.shields.io/badge/release-v0.4.3-2ea043" /></a>
-  <img alt="Platform" src="https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-blue" />
+  <a href="https://github.com/LordeStudios/Browser-use/releases/latest"><img alt="Release" src="https://img.shields.io/badge/release-v0.5.0-2ea043" /></a>
+  <img alt="Platform" src="https://img.shields.io/badge/platform-Windows%2010%2F11%20x64%20%7C%20Android%208%2B-blue" />
   <img alt="License" src="https://img.shields.io/badge/license-Proprietary-lightgrey" />
 </p>
 
 ---
 
-Browser-use gives you a real Chromium browser on your desktop with a full automation runtime around it: managed tabs, DevTools protocol control, DOM snapshots, screenshots, native input, an agent chat panel, an MCP server for coding agents, and a terminal. Everything runs locally on your machine.
+Browser-use is two products that share one harness.
 
-It is an Electron desktop application with a packaged Chromium runtime, a node terminal and an optional bridge to Android devices.
+**Desktop** is a real Chromium browser with a full automation runtime around it: managed tabs, DevTools protocol control, DOM snapshots, screenshots, native input, an agent chat panel, an MCP server for coding agents, and a terminal. Everything runs locally.
+
+**Mobile** is the same agent and the same harness on a phone, with a Linux environment, its own browser, adb control of any Android device, and native notification handling.
+
+Both are closed source. This repository distributes builds and documentation only.
 
 ![Browser-use](assets/screenshots/hero-splash.jpg)
 
@@ -38,12 +42,36 @@ It is an Electron desktop application with a packaged Chromium runtime, a node t
 
 ![Terminal with an agent session](assets/screenshots/terminal-agent.png)
 
+## Browser-use Mobile
+
+<p align="center">
+  <img src="assets/screenshots/mobile-terminal-claude.png" width="270" alt="Claude Code running in the phone terminal" />
+  <img src="assets/screenshots/mobile-experts.png" width="270" alt="Experts library with generated artwork" />
+  <img src="assets/screenshots/mobile-connectors.png" width="270" alt="Connectors with official marks" />
+</p>
+
+The phone app is not a remote control for the desktop. It carries the harness itself.
+
+- **It controls any Android device, including itself.** Pairing reads the address from the phone's own mDNS advertisement, so the six digit code is the only thing typed. Paired devices are saved records: they survive a restart, reconnect when back in range, and the adb server starts with the app.
+- **It ships a Linux environment.** A PRoot guest with a package manager, so coding agents run on the phone. Claude Code is shown above, in the app's own terminal.
+- **It ships its own browser** with the Lorde Browser Use harness and a live visualizer for every action.
+- **Native notification handling.** Read the shade, open a notification, reply inline, dismiss, all through the app's own listener service, with no accessibility tree and no root.
+- **Schedulers, skills, experts and connectors**, each with its own artwork, and connectors carrying their official marks.
+- **System One models**, custom API endpoints, OAuth accounts including a ChatGPT account, and providers over both OpenAI compatible and Anthropic SDK protocols.
+- **Agents and subagents**, with the same recovery and evidence behaviour as the desktop.
+- **Updates from this repository.** The app checks the release feed and offers the new build, downloads it and hands it to the system installer.
+
+| Asset | Size | Type |
+|---|---|---|
+| browser-use-mobile-1.0.2.apk | 432 MB | Signed APK for Android 8.0 and newer, arm64 |
+
+Download it from the [mobile release](https://github.com/LordeStudios/Browser-use/releases/tag/mobile-v1.0.2). The APK is signed with the Lorde Studios release key. Android will ask once for permission to install from this source.
 
 ## Install from npm
 
 The command line and the web interface ship as one npm package and work on Windows, macOS and Linux:
 
-```bash
+```
 npm install -g lorde-browser-use
 
 browser-use              # terminal interface
@@ -52,90 +80,95 @@ browser-use run "open example.com and summarise the page"
 browser-use doctor       # check node, browser and GUI status
 ```
 
-The package is self-contained and does not install Electron. The desktop application below is a separate
-Windows build.
+The package is self contained and does not install Electron. The desktop application below is a separate Windows build.
 
 ## Download the desktop app
 
-Windows 10 and 11, x64. The same page also carries the command line package.
+Windows 10 and 11, x64.
 
 | Asset | Size | Type |
 |---|---|---|
-| [Browser-use-0.4.3-setup.exe](https://github.com/LordeStudios/Browser-use/releases/download/v0.4.3/Browser-use-0.4.3-setup.exe) | 149,761,145 bytes (142.8 MB) | NSIS installer with desktop and start menu shortcuts |
-| [Browser-use-0.4.3-portable.exe](https://github.com/LordeStudios/Browser-use/releases/download/v0.4.3/Browser-use-0.4.3-portable.exe) | 149,537,953 bytes (142.6 MB) | Portable build, runs without installing |
-| [lorde-browser-use-0.4.3.tgz](https://github.com/LordeStudios/Browser-use/releases/download/v0.4.3/lorde-browser-use-0.4.3.tgz) | 63,085,346 bytes (60.2 MB) | npm package with the command line, web interface and bundled browser runtime |
+| Browser-use-0.5.0-setup.exe | 152,268,318 bytes (145.2 MB) | NSIS installer with desktop and start menu shortcuts |
+| Browser-use-0.5.0-portable.exe | 152,045,122 bytes (145.0 MB) | Portable build, runs without installing |
+| lorde-browser-use-0.5.0.tgz | 65,752,344 bytes (62.7 MB) | npm package with the command line, web interface and bundled browser runtime |
 
-SHA-256 checksums (also in [`RELEASE-CHECKSUMS.txt`](RELEASE-CHECKSUMS.txt) and on the release page):
-
-```
-bb387576d22509405bbc6fd59ef38dc1cbb3132d23a7996732f34e6f0d53c3ac  Browser-use-0.4.3-setup.exe
-4eed77d70c57af00d35fc93c6ee15e222afebe1731a1730b0cf7c60d82f4ccfc  Browser-use-0.4.3-portable.exe
-```
+SHA-256 checksums are published with the release in RELEASE-CHECKSUMS.txt.
 
 ## Features
 
-- **Visible Electron browser application** with persistent managed tabs, a tab strip and full browser controls.
-- **Chromium DevTools Protocol automation**: navigation, DOM snapshots, element picking, screenshots, console and network diagnostics.
-- **Native input dispatch**: pointer, keyboard, scroll, drag and text input into real pages.
-- **MCP server for agent clients**: connect Claude Code, Codex and other MCP-compatible agents. Session based transport over loopback HTTP with explicit tab binding and a short-lived pairing flow. Settings includes a generated configuration for Claude Code.
-- **Agent workstation**: plans, approvals, recovery, evidence tracking and progress visibility in the chat panel, with vision aware model routing and text-only fallback.
-- **Provider connections**: Ollama, cloud and OpenAI-compatible endpoints, configured per session.
-- **Browser-only and AGI computer-control modes**: in AGI mode the agent can also observe and drive the native Windows desktop, with a terminal, clipboard, screenshots and recordings.
-- **Android integration where configured**: paired Android devices with an ADB and scrcpy based stream (ADB platform-tools are bundled).
-- **Two distribution formats**: a standard Windows installer and a fully portable build.
+- Visible Electron browser application with persistent managed tabs, a tab strip and full browser controls.
+- Chromium DevTools Protocol automation: navigation, DOM snapshots, element picking, screenshots, console and network diagnostics.
+- Click and drag delivery that is verified rather than assumed. Every click reports what the page received, and a drag resolves exact element centres.
+- Native input dispatch: pointer, keyboard, scroll, drag and text input into real pages.
+- A live visualizer for agent actions, with a circuit breaker so a stalled animation cannot hold a run.
+- MCP server for agent clients: connect Claude Code, Codex and other MCP compatible agents. Session based transport over loopback HTTP with explicit tab binding and a short lived pairing flow.
+- Agent workstation: plans, approvals, recovery, evidence tracking and progress visibility in the chat panel, with vision aware model routing and text only fallback.
+- Chat tabs with a chat number per window, and conversations named from their content.
+- Provider connections: Ollama, cloud endpoints and OpenAI compatible endpoints, configured per session. The effort protocol belongs to the provider.
+- Browser only and AGI computer control modes: in AGI mode the agent can also observe and drive the native Windows desktop, with a terminal, clipboard, screenshots and recordings.
+- Android integration: paired devices with an ADB and scrcpy based stream, with platform tools bundled.
+- Two distribution formats: a standard Windows installer and a fully portable build.
 
 ## Installation
 
-### Installer
+### Desktop, installer
 
-1. Download `Browser-use-0.3.6-setup.exe` from the [releases page](https://github.com/LordeStudios/Browser-use/releases/latest).
-2. Run it and follow the wizard. You can change the installation directory.
+1. Download Browser-use-0.5.0-setup.exe from the releases page.
+2. Run it and follow the wizard. The installation directory can be changed.
 3. Launch Browser-use from the desktop or start menu shortcut.
 
-### Portable
+### Desktop, portable
 
-1. Download `Browser-use-0.3.6-portable.exe`.
-2. Run it. The application starts directly; no installation step is required.
+1. Download Browser-use-0.5.0-portable.exe.
+2. Run it. The application starts directly, with no installation step.
 
-Verify your download against the SHA-256 checksums above before running.
+### Mobile
+
+1. Download browser-use-mobile-1.0.2.apk from the mobile release.
+2. Open it and allow installs from this source when Android asks.
+3. Launch Browser-use. The app checks for updates on its own.
+
+Verify every download against the published SHA-256 checksums before running it.
 
 ## System requirements
 
-- Windows 10 (1809 or newer) or Windows 11, 64 bit.
-- About 462 MB of disk space for the installed application (plus space for browser profiles, recordings and downloads).
+- Desktop: Windows 10 (1809 or newer) or Windows 11, 64 bit.
+- Mobile: Android 8.0 or newer, arm64.
+- About 462 MB of disk space for the installed desktop application, plus space for browser profiles, recordings and downloads.
 - 8 GB of RAM recommended for comfortable agent and browser workloads.
 - An internet connection for the pages you automate and for cloud model providers, if used.
 
 ## Compatibility
 
 - Windows 10 and Windows 11, x64 only.
-- Works with any website accessible from Chromium.
+- Android 8.0 and newer, arm64.
+- Works with any website reachable from Chromium.
 - MCP clients: any client speaking the Model Context Protocol over streamable HTTP, including Claude Code and Codex CLI.
-- Android device integration requires a device with USB debugging enabled (API level 23 or newer for the node protocol).
+- Android device integration requires a device with USB debugging or wireless debugging enabled.
 
 ## Roadmap
 
-- **Code signing.** The current binaries are not signed; Windows SmartScreen may show a warning on first run. Signing is planned for a future release.
-- **Android companion refinements.** The host side of node pairing and the scrcpy-based device stream are implemented today; setup is being simplified for a future release.
+- Code signing for the Windows binaries. The current desktop binaries are not signed, so SmartScreen may warn on first run. Signing is planned for a future release. The Android build is already signed with the release key.
+- Desktop streaming refinements. The host side of node pairing and the scrcpy based stream are implemented; setup is being simplified.
 
 ## Release history
 
-See the [releases page](https://github.com/LordeStudios/Browser-use/releases) for versioned downloads and notes. Changes are tracked in [`CHANGELOG.md`](CHANGELOG.md).
+See the releases page for versioned downloads and notes. Changes are tracked in CHANGELOG.md.
 
 ## Security
 
-If you discover a vulnerability, please use [GitHub's private vulnerability reporting](https://github.com/LordeStudios/Browser-use/security/advisories/new) rather than a public issue. Do not include credentials, pairing codes or working exploit details in public posts.
+If you find a vulnerability, please use GitHub's private vulnerability reporting rather than a public issue. Do not include credentials, pairing codes or working exploit details in public posts.
 
-Browser-use controls visible browser tabs and, in AGI mode, native computer surfaces. Use explicit pairing, tab binding and approval controls, and do not automate sensitive accounts or irreversible actions without supervision.
+Browser-use controls visible browser tabs and, in AGI mode, native computer surfaces. On mobile it can drive a paired Android device. Use explicit pairing, tab binding and approval controls, and do not automate sensitive accounts or irreversible actions without supervision.
 
 ## Support
 
-- Questions and help: the [issue tracker](https://github.com/LordeStudios/Browser-use/issues) (please search before opening a new issue).
-- Bug reports: [open an issue](https://github.com/LordeStudios/Browser-use/issues/new) with your Windows version, installation type and the affected MCP or provider surface.
-- Product site: [studios.lordemaximus.com](https://studios.lordemaximus.com)
+- Questions and help: the issue tracker. Please search before opening a new issue.
+- Bug reports: open an issue with your platform, installation type and the affected surface.
+- Product site: studios.lordemaximus.com
 
 ## Publisher
 
-**Lorde Studios.** Official organization: [github.com/lordestudios](https://github.com/lordestudios).
+Lorde Studios. Official organization: github.com/lordestudios.
 
-Browser-use is proprietary software. This repository distributes builds and documentation only; the implementation source is not public. Third party components keep their own licences, including Electron (MIT), Playwright (Apache-2.0) and the bundled Android platform-tools (see the notices inside the application folder).
+Browser-use is proprietary software. This repository distributes builds and documentation only; the implementation source is not public. Third party components keep their own licences, including Electron (MIT), Playwright (Apache-2.0) and the bundled Android platform tools (see the notices inside the application folder).
