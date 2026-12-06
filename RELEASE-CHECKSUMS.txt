@@ -1,8 +1,13 @@
-# Browser-use 0.4.3 release checksums
+# Browser-use release checksums
 
-bb387576d22509405bbc6fd59ef38dc1cbb3132d23a7996732f34e6f0d53c3ac  Browser-use-0.4.3-setup.exe
-4eed77d70c57af00d35fc93c6ee15e222afebe1731a1730b0cf7c60d82f4ccfc  Browser-use-0.4.3-portable.exe
-7fa486d36b7c9771b8b9e2032a122c3a33b70436c4075affa5975ff6ff5b003d  lorde-browser-use-0.4.3.tgz
+## Desktop 0.5.1
+
+a3635d849f63567f4a9fbf66e11a35f62bde26542c8dfc92b1ccb7b675e209c8  Browser-use-0.5.1-setup.exe
+391ffbc514e455e3afa230187e617a739bb07f07cdc7060871e16bf1e6cd2b73  Browser-use-0.5.1-portable.exe
+
+## Mobile 1.0.3
+
+2b9e2f431dc1374903dfbc7ef6c5b4a479cda75b64da8b8057350f0b3df40c3f  browser-use-mobile-1.0.3.apk
 
 Verify on Windows:
-certutil -hashfile Browser-use-0.4.3-setup.exe SHA256
+certutil -hashfile Browser-use-0.5.1-setup.exe SHA256
