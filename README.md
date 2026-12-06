@@ -11,7 +11,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/LordeStudios/Browser-use/releases/latest"><img alt="Release" src="https://img.shields.io/badge/release-v0.5.0-2ea043" /></a>
+  <a href="https://github.com/LordeStudios/Browser-use/releases/tag/v0.5.1"><img alt="Desktop release" src="https://img.shields.io/badge/desktop-v0.5.1-2ea043" /></a>
+  <a href="https://github.com/LordeStudios/Browser-use/releases/tag/mobile-v1.0.3"><img alt="Mobile release" src="https://img.shields.io/badge/mobile-v1.0.3-2ea043" /></a>
   <img alt="Platform" src="https://img.shields.io/badge/platform-Windows%2010%2F11%20x64%20%7C%20Android%208%2B-blue" />
   <img alt="License" src="https://img.shields.io/badge/license-Proprietary-lightgrey" />
 </p>
@@ -44,14 +45,22 @@ Both are closed source. This repository distributes builds and documentation onl
 
 ## Downloads
 
+Desktop and mobile are separate builds with separate release tags. Pick the table for your platform.
+
+### Desktop
+
 | Asset | Size | Type |
 |---|---|---|
-| [Browser-use-0.5.0-setup.exe](https://github.com/LordeStudios/Browser-use/releases/download/v0.5.0/Browser-use-0.5.0-setup.exe) | 152,268,318 bytes (145.2 MB) | Windows installer, Windows 10 and 11 x64, with desktop and start menu shortcuts |
-| [Browser-use-0.5.0-portable.exe](https://github.com/LordeStudios/Browser-use/releases/download/v0.5.0/Browser-use-0.5.0-portable.exe) | 152,045,122 bytes (145.0 MB) | Windows portable build, runs without installing |
-| [lorde-browser-use-0.5.0.tgz](https://github.com/LordeStudios/Browser-use/releases/download/v0.5.0/lorde-browser-use-0.5.0.tgz) | 65,752,344 bytes (62.7 MB) | npm package with the command line, web interface and bundled browser runtime |
-| [browser-use-mobile-1.0.2.apk](https://github.com/LordeStudios/Browser-use/releases/download/mobile-v1.0.2/browser-use-mobile-1.0.2.apk) | 432 MB | Signed APK for Android 8.0 and newer, arm64 |
+| [Browser-use-0.5.1-setup.exe](https://github.com/LordeStudios/Browser-use/releases/download/v0.5.1/Browser-use-0.5.1-setup.exe) | 152,276,932 bytes (145.2 MB) | Windows installer, Windows 10 and 11 x64, with desktop and start menu shortcuts |
+| [Browser-use-0.5.1-portable.exe](https://github.com/LordeStudios/Browser-use/releases/download/v0.5.1/Browser-use-0.5.1-portable.exe) | 152,053,802 bytes (145.0 MB) | Windows portable build, runs without installing |
 
-Checksums for every asset are published with the releases in RELEASE-CHECKSUMS.txt. The APK is signed with the Lorde Studios release key, and Android asks once for permission to install from this source.
+### Mobile
+
+| Asset | Size | Type |
+|---|---|---|
+| [browser-use-mobile-1.0.3.apk](https://github.com/LordeStudios/Browser-use/releases/download/mobile-v1.0.3/browser-use-mobile-1.0.3.apk) | 462,737,855 bytes (441.3 MB) | Signed APK for Android 8.0 and newer, arm64 |
+
+Checksums for both builds are in RELEASE-CHECKSUMS.txt. The APK is signed with the Lorde Studios release key, and Android asks once for permission to install from this source.
 
 ## Browser-use Mobile
 
@@ -72,7 +81,7 @@ The phone app is not a remote control for the desktop. It carries the harness it
 - **Agents and subagents**, with the same recovery and evidence behaviour as the desktop.
 - **Updates from this repository.** The app checks the release feed and offers the new build, downloads it and hands it to the system installer.
 
-Download the APK from the table at the top of this page.
+Download the APK from the mobile table in Downloads.
 
 ## Install from npm
 
@@ -108,18 +117,18 @@ The package is self contained and does not install Electron. The desktop applica
 
 ### Desktop, installer
 
-1. Download Browser-use-0.5.0-setup.exe from the releases page.
+1. Download Browser-use-0.5.1-setup.exe from the desktop table in Downloads.
 2. Run it and follow the wizard. The installation directory can be changed.
 3. Launch Browser-use from the desktop or start menu shortcut.
 
 ### Desktop, portable
 
-1. Download Browser-use-0.5.0-portable.exe.
+1. Download Browser-use-0.5.1-portable.exe from the desktop table in Downloads.
 2. Run it. The application starts directly, with no installation step.
 
 ### Mobile
 
-1. Download browser-use-mobile-1.0.2.apk from the mobile release.
+1. Download browser-use-mobile-1.0.3.apk from the mobile table in Downloads.
 2. Open it and allow installs from this source when Android asks.
 3. Launch Browser-use. The app checks for updates on its own.
 
