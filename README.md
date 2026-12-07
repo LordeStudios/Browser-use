@@ -58,7 +58,7 @@ Desktop and mobile are separate builds with separate release tags. Pick the tabl
 
 | Asset | Size | Type |
 |---|---|---|
-| [browser-use-mobile-1.0.3.apk](https://github.com/LordeStudios/Browser-use/releases/download/mobile-v1.0.3/browser-use-mobile-1.0.3.apk) | 462,737,855 bytes (441.3 MB) | Signed APK for Android 8.0 and newer, arm64 |
+| [browser-use-mobile-1.0.3.apk](https://github.com/LordeStudios/Browser-use/releases/download/mobile-v1.0.3/browser-use-mobile-1.0.3.apk) | 452,669,218 bytes (431.7 MB) | Signed APK for Android 8.0 and newer, arm64 |
 
 Checksums for both builds are in RELEASE-CHECKSUMS.txt. The APK is signed with the Lorde Studios release key, and Android asks once for permission to install from this source.
 
