@@ -7,7 +7,7 @@ a3635d849f63567f4a9fbf66e11a35f62bde26542c8dfc92b1ccb7b675e209c8  Browser-use-0.
 
 ## Mobile 1.0.3
 
-2b9e2f431dc1374903dfbc7ef6c5b4a479cda75b64da8b8057350f0b3df40c3f  browser-use-mobile-1.0.3.apk
+88f037878f6bde03bf70f5ea987911d1d5061088396b845e0af2829737cc3c90  browser-use-mobile-1.0.3.apk
 
 Verify on Windows:
 certutil -hashfile Browser-use-0.5.1-setup.exe SHA256
