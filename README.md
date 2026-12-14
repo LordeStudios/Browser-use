@@ -12,8 +12,8 @@
 
 <p align="center">
   <a href="https://github.com/LordeStudios/Browser-use/releases/tag/v0.5.1"><img alt="Desktop release" src="https://img.shields.io/badge/desktop-v0.5.1-2ea043" /></a>
-  <a href="https://github.com/LordeStudios/Browser-use/releases/tag/mobile-v1.0.3"><img alt="Mobile release" src="https://img.shields.io/badge/mobile-v1.0.3-2ea043" /></a>
-  <img alt="Platform" src="https://img.shields.io/badge/platform-Windows%2010%2F11%20x64%20%7C%20Android%208%2B-blue" />
+  <a href="https://github.com/LordeStudios/Browser-use/releases/tag/v1.0.4m"><img alt="Mobile release" src="https://img.shields.io/badge/mobile-v1.0.4m-2ea043" /></a>
+  <img alt="Platform" src="https://img.shields.io/badge/platform-Windows%2010%2F11%20x64%20%7C%20Android%207.0%2B-blue" />
   <img alt="License" src="https://img.shields.io/badge/license-Proprietary-lightgrey" />
 </p>
 
@@ -58,7 +58,7 @@ Desktop and mobile are separate builds with separate release tags. Pick the tabl
 
 | Asset | Size | Type |
 |---|---|---|
-| [browser-use-mobile-1.0.3.apk](https://github.com/LordeStudios/Browser-use/releases/download/mobile-v1.0.3/browser-use-mobile-1.0.3.apk) | 452,669,218 bytes (431.7 MB) | Signed APK for Android 8.0 and newer, arm64 |
+| [browser-use-mobile-1.0.4m.apk](https://github.com/LordeStudios/Browser-use/releases/download/v1.0.4m/browser-use-mobile-1.0.4m.apk) | 453,329,337 bytes (432.3 MB) | Signed APK for Android 7.0 and newer, arm64 |
 
 Checksums for both builds are in RELEASE-CHECKSUMS.txt. The APK is signed with the Lorde Studios release key, and Android asks once for permission to install from this source.
 
@@ -76,10 +76,13 @@ The phone app is not a remote control for the desktop. It carries the harness it
 - **It ships a Linux environment.** A PRoot guest with a package manager, so coding agents run on the phone. Claude Code is shown above, in the app's own terminal.
 - **It ships its own browser** with the Lorde Browser Use harness and a live visualizer for every action.
 - **Native notification handling.** Read the shade, open a notification, reply inline, dismiss, all through the app's own listener service, with no accessibility tree and no root.
-- **Schedulers, skills, experts and connectors**, each with its own artwork, and connectors carrying their official marks.
-- **System One models**, custom API endpoints, OAuth accounts including a ChatGPT account, and providers over both OpenAI compatible and Anthropic SDK protocols.
-- **Agents and subagents**, with the same recovery and evidence behaviour as the desktop.
-- **Updates from this repository.** The app checks the release feed and offers the new build, downloads it and hands it to the system installer.
+- **GODMODE multi-provider race engine.** `@godmod` fans prompts across enabled providers, scores answers on the Ultraplinian rubric, drops refusals automatically, and falls back across providers and vision models when a connection fails or refuses.
+- **Agentic onboarding and interactive cards.** First-run onboarding leads into live setup, `ask_user` renders single-select and multi-select choice cards inline, and replies include tappable follow-up prompt suggestions and direct folder links.
+- **Persistent background runs and failure recovery.** Active agent turns run inside a foreground service when switching apps or locking the screen, recover cleanly across rate limits and non-vision image errors, keep model-switch notices out of user goals, and reset empty-reply retries after each successful response.
+- **Domain experts, skills, and connectors.** 22 domain experts and 8 skills backed by local scripts, references, and verification ledgers, plus connectors carrying their official marks.
+- **System One models and provider controls.** Custom OpenAI-compatible endpoints, OAuth accounts including a ChatGPT account, and Anthropic SDK providers can be added, configured, or toggled directly by the user or the agent.
+- **Appearance, shell, and browser upgrades.** Light and dark themes with live accent propagation, process-tree shell deadlines, WebGL `PixelCopy` captures, and automatic browser-to-chat return timers.
+- **Silent launch updates.** Every launch checks this repository quietly, reuses an already downloaded update package if installation is interrupted, and removes the cached installer once updated.
 
 Download the APK from the mobile table in Downloads.
 
@@ -128,16 +131,16 @@ The package is self contained and does not install Electron. The desktop applica
 
 ### Mobile
 
-1. Download browser-use-mobile-1.0.3.apk from the mobile table in Downloads.
+1. Download browser-use-mobile-1.0.4m.apk from the mobile table in Downloads.
 2. Open it and allow installs from this source when Android asks.
-3. Launch Browser-use. The app checks for updates on its own.
+3. Launch Browser-use. Every launch checks silently for newer mobile builds and keeps downloaded updates cached until installed.
 
 Verify every download against the published SHA-256 checksums before running it.
 
 ## System requirements
 
 - Desktop: Windows 10 (1809 or newer) or Windows 11, 64 bit.
-- Mobile: Android 8.0 or newer, arm64.
+- Mobile: Android 7.0 or newer, arm64.
 - About 462 MB of disk space for the installed desktop application, plus space for browser profiles, recordings and downloads.
 - 8 GB of RAM recommended for comfortable agent and browser workloads.
 - An internet connection for the pages you automate and for cloud model providers, if used.
@@ -145,7 +148,7 @@ Verify every download against the published SHA-256 checksums before running it.
 ## Compatibility
 
 - Windows 10 and Windows 11, x64 only.
-- Android 8.0 and newer, arm64.
+- Android 7.0 and newer, arm64.
 - Works with any website reachable from Chromium.
 - MCP clients: any client speaking the Model Context Protocol over streamable HTTP, including Claude Code and Codex CLI.
 - Android device integration requires a device with USB debugging or wireless debugging enabled.

@@ -5,9 +5,10 @@
 a3635d849f63567f4a9fbf66e11a35f62bde26542c8dfc92b1ccb7b675e209c8  Browser-use-0.5.1-setup.exe
 391ffbc514e455e3afa230187e617a739bb07f07cdc7060871e16bf1e6cd2b73  Browser-use-0.5.1-portable.exe
 
-## Mobile 1.0.3
+## Mobile 1.0.4m
 
-88f037878f6bde03bf70f5ea987911d1d5061088396b845e0af2829737cc3c90  browser-use-mobile-1.0.3.apk
+3d0781a727db600613c9a68495ac477e09d5ea3446f45e1602a326e2ad59e5e3  browser-use-mobile-1.0.4m.apk
 
 Verify on Windows:
 certutil -hashfile Browser-use-0.5.1-setup.exe SHA256
+certutil -hashfile browser-use-mobile-1.0.4m.apk SHA256
