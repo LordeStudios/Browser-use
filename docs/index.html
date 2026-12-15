@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Browser-use by Lorde Studios | Windows, Android, CLI, Web GUI &amp; MCP Workstation</title>
-  <meta name="description" content="Browser-use by Lorde Studios (lorde-browser-use) is a local browser, AI agent, and computer-use workstation across Windows, Android, CLI, Web GUI, and MCP. Human-like plotter pointer kinematics, zero-dialog file handling, 32-agent parallel subagents, and local or cloud models.">
+  <title>Browser-use by Lorde Studios | Browser, AI Agent, Recorder, PTY Terminal &amp; MCP Workstation</title>
+  <meta name="description" content="Browser-use by Lorde Studios (lorde-browser-use) is a local browser, AI agent, and computer-use workstation across Windows, Android, CLI, Web GUI, and MCP. Includes a live screen and tab recorder, persistent PTY terminal, device emulation, encrypted password vault, visual DOM picker, cron scheduler, human-like plotter pointer, zero-dialog files, and 32 parallel subagents.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://lordestudios.github.io/Browser-use/">
   <link rel="icon" type="image/png" href="assets/logo/browser-use-icon.png">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Browser-use | Local Browser, AI Agent &amp; Computer-Use Workstation">
-  <meta property="og:description" content="Multi-platform browser automation and AI agent workstation for Windows, Android, CLI, Web GUI, and MCP. Human-like plotter pointer, zero-dialog uploads and downloads, 32 concurrent subagents, and 65+ MCP tools.">
+  <meta property="og:title" content="Browser-use | Local Browser, AI Agent, Recorder, PTY Terminal &amp; MCP Workstation">
+  <meta property="og:description" content="Browser automation and computer-use workstation for Windows, Android, CLI, Web GUI, and MCP with screen &amp; tab recording, persistent PTY terminal, mobile device emulation, encrypted password vault, plotter pointer motion, zero-dialog files, and 65+ MCP tools.">
   <meta property="og:url" content="https://lordestudios.github.io/Browser-use/">
   <meta property="og:image" content="https://lordestudios.github.io/Browser-use/assets/screenshots/hero-splash.jpg">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Browser-use | Windows, Android, CLI &amp; Web GUI Workstation">
-  <meta name="twitter:description" content="Browser and computer-use workstation with plotter-kinematic pointer motion, zero-dialog file handling, parallel subagents, 65+ MCP tools, and an on-device Android runtime.">
+  <meta name="twitter:description" content="Local Chromium workstation with screen recorder, persistent PTY terminal, device emulation, encrypted vault, plotter pointer motion, zero-dialog files, parallel subagents, 65+ MCP tools, and an on-device Android app.">
   <meta name="twitter:image" content="https://lordestudios.github.io/Browser-use/assets/screenshots/hero-splash.jpg">
 
   <script type="application/ld+json">
@@ -36,8 +36,9 @@
         "installUrl": "https://www.npmjs.com/package/lorde-browser-use",
         "screenshot": [
           "https://lordestudios.github.io/Browser-use/assets/screenshots/main-window.png",
-          "https://lordestudios.github.io/Browser-use/assets/screenshots/mobile-terminal-claude.png",
+          "https://lordestudios.github.io/Browser-use/assets/screenshots/screen-recorder.png",
           "https://lordestudios.github.io/Browser-use/assets/screenshots/terminal-agent.png",
+          "https://lordestudios.github.io/Browser-use/assets/screenshots/mobile-terminal-claude.png",
           "https://lordestudios.github.io/Browser-use/assets/screenshots/settings-mcp.png"
         ],
         "publisher": {
@@ -51,15 +52,22 @@
           "priceCurrency": "USD"
         },
         "featureList": [
-          "Local browser, Desktop, Android Mobile, CLI, Ink TUI, and Browser Web GUI workstation",
-          "Human-like plotter pointer kinematics with Catmull-Rom splines and 5th-degree minimum-jerk curves",
+          "Local Chromium workstation across Windows Desktop, Android Mobile, CLI, Ink TUI, Browser Web GUI, and MCP",
+          "Human-like plotter pointer kinematics with Catmull-Rom splines and 5th-degree minimum-jerk velocity curves",
           "Zero-dialog native file uploads and download routing via multi-tab CDP interception",
+          "One-button crash-safe fragmented MP4 screen, window, and background-tab recorder without FFmpeg",
+          "Inbuilt persistent node-pty and xterm.js terminal that survives app restarts via local broker",
+          "Mobile and tablet device emulation (Pixel 8, iPhone 15 Pro, iPhone SE, iPad Pro 11, Galaxy Tab S9) with touch dispatch, instant rotation, and persistent canvas zoom",
+          "Dual-layer encrypted password vault (safeStorage + HKDF + AES-256-GCM) with Device Lock and non-blocking auto-login",
+          "Interactive visual DOM element picker with inline prompt cards",
+          "In-app 5-field cron scheduler with 10-step checkpoint retry ladder",
+          "Background 7-engine meta-search research pipeline and cross-run local knowledge store",
           "32-agent parallel pool with resident subagents and inter-agent messaging",
           "65+ unified MCP tools for Claude Code, Codex CLI, Cursor, and Windsurf",
           "Full Android APK carrying PRoot Linux (bash, Python, Node, Git, Qwen Code, Claude Code) and wireless ADB",
-          "Ollama, OpenAI-compatible, Anthropic SDK, Gemini Code Assist, OAuth, vision delegation, and token compression"
+          "Ollama, OpenAI-compatible, Anthropic SDK, Gemini Code Assist, OAuth, vision delegation, token compression, Record & Learn skills, and 27 domain experts"
         ],
-        "description": "Local browser, AI agent, and computer-use workstation for Windows Desktop, Android Mobile, CLI, Ink TUI, Browser Web GUI, and MCP."
+        "description": "Local browser, AI agent, and computer-use workstation across Windows Desktop, Android Mobile, CLI, Ink TUI, Browser Web GUI, and MCP."
       },
       {
         "@type": "FAQPage",
@@ -74,18 +82,26 @@
           },
           {
             "@type": "Question",
-            "name": "How does Browser-use handle native Open/Save file dialogs and bot detection friction?",
+            "name": "Does the built-in screen recorder require FFmpeg, and can it record a background tab?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "FileDialogBridge intercepts Open pickers and download targets directly over CDP so agents never stall on OS modals. Pointer trajectories use Catmull-Rom splines, 5th-degree minimum-jerk velocity profiles, visible render gating, and transparent pointer overlays inside a persistent Chromium profile, pausing cleanly for a human whenever verification challenges appear."
+              "text": "No external FFmpeg binary is required. The bundled mediabunny pipeline streams fragmented MP4 directly to disk from the Browser-use window (even minimized), full screen, or any isolated background web tab with optional audio and 1x to 10x timelapse speed."
             }
           },
           {
             "@type": "Question",
-            "name": "Which coding agents can connect to Browser-use over MCP?",
+            "name": "Do inbuilt terminal sessions stay alive if I detach or close Browser-use?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Claude Code, Codex CLI, Cursor, Windsurf, OpenCode, and any client supporting streamable HTTP MCP with explicit per-tab binding and 65+ browser and native OS tools."
+              "text": "Yes. Terminal sessions use node-pty backed by an authenticated local terminal broker, so you can dock, detach into a standalone window, or relaunch Browser-use and reconnect directly to your running shell and scrollback."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Browser-use handle native Open/Save file dialogs and pointer motion?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "FileDialogBridge intercepts Open pickers and download targets directly over multi-tab CDP so agents never stall on OS modals. Pointer trajectories use Catmull-Rom splines, 5th-degree minimum-jerk velocity profiles, visible render gating, and transparent pointer overlays inside a persistent Chromium profile, pausing cleanly for human verification checks."
             }
           },
           {
@@ -263,7 +279,7 @@
           <span class="badge">Lorde Studios Workstation</span>
           <h1>Browser-use</h1>
           <p class="lead">
-            A local browser, AI agent, and computer-use workstation across <strong>Windows Desktop</strong>, <strong>Android Mobile</strong>, <strong>CLI &amp; Ink TUI</strong>, <strong>Browser Web GUI</strong>, and <strong>MCP</strong>. Bring your own models and automate real browser tabs, native desktop apps, and mobile devices on your own hardware.
+            A local browser, AI agent, and computer-use workstation across <strong>Windows Desktop</strong>, <strong>Android Mobile</strong>, <strong>CLI &amp; Ink TUI</strong>, <strong>Browser Web GUI</strong>, and <strong>MCP</strong>. Includes one-button screen recording, a persistent PTY terminal, mobile device emulation, encrypted password vault, visual DOM picker, cron scheduler, and background web research.
           </p>
           <div class="cta-row">
             <a class="btn btn-primary" href="https://github.com/LordeStudios/Browser-use/releases/download/v0.5.1/Browser-use-0.5.1-setup.exe">Download Windows v0.5.1</a>
@@ -291,7 +307,31 @@
           <p><code>FileDialogBridge</code> intercepts file pickers and downloads directly over multi-tab CDP, so agents attach uploads, cancel unwanted modals, and route saved files across Desktop, CLI, and MCP without blocking on OS Open/Save dialogs.</p>
         </article>
         <article class="card">
-          <h3>32-Agent Pool &amp; Subagent Messaging</h3>
+          <h3>One-Button Screen &amp; Background-Tab Recorder</h3>
+          <p>Muxes crash-safe fragmented MP4 (H.264/AVC or WebM VP9) live with bundled <code>mediabunny</code> and zero FFmpeg needed. Capture the Browser-use window even minimized, full screen, or any isolated background web tab with optional audio and 1x to 10x speed.</p>
+        </article>
+        <article class="card">
+          <h3>Inbuilt Persistent PTY Terminal</h3>
+          <p>Real <code>node-pty</code> and <code>xterm.js</code> shell managed by an authenticated local terminal broker. Detach to a standalone window or re-dock anytime without killing your process, and reconnect automatically with full scrollback after restarting Browser-use.</p>
+        </article>
+        <article class="card">
+          <h3>Device Emulation, Rotation &amp; Canvas Zoom</h3>
+          <p>Test responsive apps on Pixel 8, iPhone 15 Pro, iPhone SE, iPad Pro 11, and Galaxy Tab S9 presets with real CDP touch events, zero-reload portrait/landscape rotation, and persistent <code>0.5x</code> to <code>3.0x</code> Ctrl+Scroll canvas zoom.</p>
+        </article>
+        <article class="card">
+          <h3>Encrypted Password Vault &amp; Auto-Login</h3>
+          <p>OS <code>safeStorage</code> + HKDF-SHA256 + per-entry AES-256-GCM storage with Device Lock reveal gating, multi-signal SPA login capture, non-blocking save and account-picker toasts, OTP/CAPTCHA pause safety, and zero plaintext exposure to AI context.</p>
+        </article>
+        <article class="card">
+          <h3>Visual DOM Element Picker (<code>[DOM 1]</code> Cards)</h3>
+          <p>Use the composer crosshair button to pick elements directly off any webpage, inserting inline <code>DOM 1</code>, <code>DOM 2</code> cards inside your prompt sentence alongside exact <code>outerHTML</code> context.</p>
+        </article>
+        <article class="card">
+          <h3>Cron Scheduler &amp; Background Meta-Search</h3>
+          <p>Schedule 5-field cron jobs (<code>@hourly</code>, <code>@daily</code>, <code>@weekly</code>) with missed-tick coalescing and a 10-step checkpoint retry ladder, paired with non-blocking 7-engine meta-search and durable local <code>knowledge.json</code> recall across runs.</p>
+        </article>
+        <article class="card">
+          <h3>32-Agent Pool &amp; Inter-Agent Messaging</h3>
           <p>Spawn concurrent subagents onto isolated background tabs that never steal user focus. Resident workers stay alive for follow-ups via <code>task_spawn</code>, <code>agent_message</code>, <code>agent_list</code>, and <code>DesktopLease</code> physical focus arbitration.</p>
         </article>
         <article class="card">
@@ -357,11 +397,11 @@
         </figure>
         <figure class="shot">
           <img src="assets/screenshots/terminal-agent.png" alt="Built-in terminal with live AI coding session">
-          <figcaption><strong>Agent terminal:</strong> Integrated terminal session with browser and OS tools.</figcaption>
+          <figcaption><strong>Persistent PTY terminal:</strong> Docked or detached terminal backed by local broker persistence.</figcaption>
         </figure>
         <figure class="shot">
           <img src="assets/screenshots/screen-recorder.png" alt="Desktop screen and tab recorder">
-          <figcaption><strong>Screen recorder:</strong> Capture windows, tabs, and workflows into reusable skills.</figcaption>
+          <figcaption><strong>Screen &amp; background-tab recorder:</strong> Fragmented MP4 capture with optional audio and 1x to 10x speed.</figcaption>
         </figure>
         <figure class="shot">
           <img src="assets/screenshots/android-devices.jpg" alt="Android device streaming over ADB and scrcpy">
@@ -396,12 +436,16 @@ browser-use doctor                               # verify Node, browser binary, 
         <p>Yes. Install <code>npm install -g lorde-browser-use</code> and run <code>browser-use gui --open</code> to launch the full Browser-use workspace locally at <code>http://127.0.0.1:4200</code> on Windows, macOS, or Linux.</p>
       </div>
       <div class="faq-item">
-        <h3>How does it reduce bot-detection friction compared to basic click automation?</h3>
-        <p>Pointer trajectories use Catmull-Rom spline curves and 5th-degree minimum-jerk velocity warping paired with a persistent Chromium browser profile, live visual pointer confirmation, and DOM hit-test checks. When an interactive human-verification prompt appears, the run pauses cleanly for your hand and resumes automatically once verified.</p>
+        <h3>Does the built-in screen recorder require FFmpeg, and can it record a background tab?</h3>
+        <p>No external FFmpeg binary is required. The bundled <code>mediabunny</code> pipeline writes crash-safe fragmented MP4/WebM directly and can record the Browser-use window even while minimized, full screen, or any isolated background web tab with optional audio and 1x to 10x speed.</p>
       </div>
       <div class="faq-item">
-        <h3>How does file upload and download automation work without freezing on OS dialogs?</h3>
-        <p><code>FileDialogBridge</code> intercepts file choosers and download events directly per tab over CDP across Desktop, CLI, and MCP, letting agents attach files, cancel pickers, and route downloads to chosen folders immediately.</p>
+        <h3>Do inbuilt terminal sessions stay alive if I detach or close Browser-use?</h3>
+        <p>Yes. Terminal sessions use <code>node-pty</code> backed by an authenticated local terminal broker, so you can dock, detach into a standalone window, or relaunch Browser-use and reconnect directly to your running shell and scrollback.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How does it handle native Open/Save file dialogs and pointer motion?</h3>
+        <p><code>FileDialogBridge</code> intercepts file choosers and download targets directly per tab over CDP across Desktop, CLI, and MCP. Pointer trajectories use Catmull-Rom spline curves and 5th-degree minimum-jerk velocity warping paired with a persistent Chromium browser profile, live visual pointer confirmation, and DOM hit-test checks, pausing cleanly for human verification when requested.</p>
       </div>
       <div class="faq-item">
         <h3>Where can I inspect machine-readable documentation for AI tools and crawlers?</h3>

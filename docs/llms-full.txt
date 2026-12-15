@@ -1,4 +1,4 @@
-# Browser-use by Lorde Studios: Technical Overview
+# Browser-use by Lorde Studios: Complete Feature Reference
 
 - Product Name: Browser-use (`lorde-browser-use`)
 - Publisher: Lorde Studios (`github.com/LordeStudios`)
@@ -16,17 +16,37 @@
 - Multi-tab CDP slot isolation (`Page.setInterceptFileChooserDialog`, `DOM.setFileInputFiles`, `Page.handleFileChooser`, `Browser.setDownloadBehavior`).
 - Lets agents upload files, cancel unexpected dialogs, route downloads to target folders with live progress, and save files directly across Desktop, CLI, and MCP (`browser_file_dialog_arm`, `browser_file_dialog_accept`, `browser_file_dialog_cancel`, `browser_downloads_set_path`, `browser_downloads_list`, `browser_save_file`) without OS Open/Save dialogs stalling runs.
 
-## 3. Parallel Multi-Agent Pool, Resident Subagents & Communication
-- Concurrent worker pool configurable up to 32 subagents (`desktop/agent/agentPool.cjs`, `cli/cliSubagents.cjs`), each running on an isolated background tab that never steals user focus.
-- Resident workers (`retain: true`) stay alive after completion for follow-up tasks.
-- Inter-agent coordination tools: `task_spawn`, `agent_message`, `agent_list`, `agent_close`, `ask_user`, and `DesktopLease` physical focus arbitration.
-- Dual-queue steering inbox (`desktop/agent/harness/inbox.cjs`) separating `next-turn` continuations from `next-step` steering injections.
+## 3. One-Button Live Screen & Background-Tab Recorder (`desktop/record/recorder.cjs`)
+- Uses bundled `mediabunny` live muxer to stream crash-safe fragmented MP4 (`H.264/AVC`, WebM VP9 fallback) directly to disk without FFmpeg.
+- Sources: Browser-use window (even while minimized), full screen, or single isolated web tab (`WebFrameMain`, continues capturing even when another tab is focused).
+- Optional 128 kbps AAC/Opus system loopback audio or isolated tab audio (at 1x speed), 1x to 10x speed timelapse, configurable FPS/quality/duration, and slim excluded top banner.
 
-## 4. Complete MCP Server Tool Surface (65+ Tools)
+## 4. Inbuilt Persistent PTY Terminal (`desktop/terminal/`)
+- Powered by `node-pty` and `@xterm/xterm`, owned by an authenticated local terminal broker in the main runtime.
+- Dock inside the browser drawer or detach into a standalone window with zero shell interruption.
+- Survives full desktop app close and reconnects to running shells and scrollback on relaunch.
+
+## 5. Device Emulation, Rotation & Canvas Zoom (`desktop/mcp/deviceEmulator.cjs`, `src/browser/deviceProfiles.cjs`)
+- Hardware device presets: `Pixel 8`, `iPhone 15 Pro`, `iPhone SE`, `iPad Pro 11`, `Galaxy Tab S9`.
+- True CDP touch event dispatch (`Input.dispatchTouchEvent`), visual touch gesture overlay (`touchOverlay.cjs`), zero-reload portrait/landscape rotation (both mobile profiles and desktop aspect swap), and `Ctrl+Scroll` canvas zoom (`0.5x` to `3.0x`) saved per device profile.
+
+## 6. Dual-Layer Encrypted Password Vault & Visual DOM Element Picker
+- Password vault (`desktop/store/passwordVault.cjs`, `identityPreload.cjs`): OS `safeStorage` 256-bit VMK + `HKDF-SHA256` + per-entry `AES-256-GCM`; OS Device Lock required for manual reveal/copy/edit; multi-signal login capture toast and account picker; automatic autofill/auto-login (pauses safely on 2FA/OTP/CAPTCHA); zero secret leakage to agent/MCP context.
+- Visual DOM element picker (`desktop/renderer/domAttachments.cjs`, `src/browser/elementPicker.cjs`): Crosshair picker inserts chained `DOM 1`, `DOM 2` inline cards directly into the prompt composer with exact `outerHTML` context.
+
+## 7. Cron Scheduler, Background Research & Cross-Run Knowledge Store
+- Scheduler (`desktop/schedule/scheduler.cjs`, `cron.cjs`): 5-field cron (`@hourly`, `@daily`, `@weekly`, `@monthly`, `@yearly`), atomic `schedules.json`, startup missed-tick coalescing, `Start now`, `schedule_task` agent tool, and 10-step checkpoint retry ladder (`20s` to `10m`).
+- Background meta-search & knowledge store (`desktop/research/`, `desktop/knowledge/knowledgeStore.cjs`): Non-blocking pure-Node 7-engine meta-search (DuckDuckGo, Bing, Brave, Mojeek, Yahoo, Qwant, Google with Reciprocal Rank Fusion) feeding local `knowledge.json` recall across runs.
+
+## 8. Parallel Multi-Agent Pool, Resident Subagents & Communication
+- Concurrent worker pool configurable up to 32 subagents (`desktop/agent/agentPool.cjs`, `cli/cliSubagents.cjs`), each running on an isolated background tab that never steals user focus.
+- Resident workers (`retain: true`) stay alive after completion for follow-up tasks (`task_spawn`, `agent_message`, `agent_list`, `agent_close`, `ask_user`), with `DesktopLease` physical focus arbitration and dual-queue steering inbox (`desktop/agent/harness/inbox.cjs`).
+
+## 9. Complete MCP Server Tool Surface (65+ Tools)
 - Browser & Diagnostics tools: `browser_get_tabs`, `browser_new_tab`, `browser_close_tab`, `browser_bind_tab`, `browser_get_tab`, `browser_dom_snapshot`, `browser_query_elements`, `browser_execute`, `browser_element_rect`, `browser_click_element`, `browser_click`, `browser_screenshot`, `browser_console_entries`, `browser_network_entries`, `browser_navigation_state`, `browser_navigate`, `browser_go_back`, `browser_search`, `browser_fetch`, `browser_mousemove`, `browser_mousedown`, `browser_mouseup`, `browser_drag`, `browser_scroll`, `browser_key`, `browser_type`, `browser_fill_form`, `browser_sequence`, `browser_device_profiles`, `browser_device_state`, `browser_set_device_mode`, `browser_rotate_device`, `browser_gesture`, `browser_file_dialog_arm`, `browser_file_dialog_state`, `browser_file_dialog_accept`, `browser_file_dialog_cancel`, `browser_downloads_set_path`, `browser_downloads_list`, `browser_save_file`, `browser_extract`, `browser_wait`, `browser_agent_start`, `browser_agent_status`, `browser_agent_approve`, `browser_agent_cancel`.
 - Native Desktop & AGI Computer-Use tools: `computer_observe`, `computer_pointer`, `computer_stroke`, `computer_keyboard`, `computer_window`, `computer_terminal`, `computer_read`, `computer_write`, `computer_fs`, `computer_fs_batch`, `computer_patch`, `computer_patch_chunk`, `computer_patch_live`, `computer_git`, `computer_search`, `computer_index`, `computer_clipboard`, `computer_screenshot`, `computer_record`, `computer_resume`.
 
-## 5. CLI, TUI & Standalone Browser Web GUI
+## 10. CLI, TUI & Standalone Browser Web GUI
 ```bash
 npm install -g lorde-browser-use
 browser-use                                      # Interactive Ink TUI
@@ -36,18 +56,10 @@ browser-use browser install                      # Provision bundled Chromium he
 browser-use doctor                               # Environment & CDP diagnostics
 ```
 
-## 6. Model Providers, Vision Delegation, Compression & Learning
+## 11. Model Providers, Vision Delegation, Compression, Record & 27 Experts
 - Supported providers: Local Ollama (`http://127.0.0.1:11434`), OpenAI-compatible custom servers, Anthropic SDK / OpenAI Responses, Gemini Code Assist, OAuth accounts (including ChatGPT), and remote cloud providers.
-- Vision delegation (`visionDelegate`): Automatically routes screenshots to a vision-capable model when the selected run model is text-only, returning structured scene descriptions without abandoning the active model.
-- Token optimization (`adaptiveTokenCompressor` + `deferredToolCatalog`): Section-aware compression + monotonic `tool_schema` promotion reduces tool-schema wire bytes by 16% (browser mode) to 18% (AGI mode).
-- Record & Learn (`desktop/record/`): Captures 30 Hz native workflows into human-reviewed skills (`skill_search`, `skill_run`).
-- Domain Experts (`desktop/experts/knowledge/`): 27 structured specialist & multi-seat team knowledge packs.
+- Vision delegation (`visionDelegate`), Adaptive Token Compressor + deferred `tool_schema` loading (`16%` to `18%` wire byte savings), Record & Learn 30 Hz skill extraction (`skill_search`, `skill_run`), and 27 structured specialist & multi-seat team packs.
 
-## 7. Android Mobile Workstation (`browser-use-mobile-1.0.4m.apk`)
-- Carries the full harness locally on Android 7.0+ (arm64).
-- PRoot Linux guest with `bash`, `python`, `node`, `git`, `Qwen Code`, and `Claude Code`.
-- Embedded automated browser with live visualizer and WebGL `PixelCopy` captures.
-- Zero-root wireless ADB pairing (mDNS auto-discovery) and device control (nearby devices or the host phone itself).
-- Native Android notification shade reading, inline replies, and dismissal via NotificationListenerService without root or accessibility tree hacks.
-- Foreground service execution keeping agent runs alive across app switches, screen lock, and battery-saver states.
-- `@godmod` multi-provider race engine, 27 domain experts, 8 built-in skills, recurring scheduled goals, interactive `ask_user` cards, and silent GitHub Release auto-updater.
+## 12. Android Mobile Workstation (`browser-use-mobile-1.0.4m.apk`) & Desktop ADB/scrcpy
+- Desktop ADB/scrcpy device manager mirrors and controls physical Android phones natively over USB or wireless ADB.
+- Standalone Android APK (`v1.0.4m`) carries the full harness natively on Android 7.0+ (arm64) with PRoot Linux (`bash`, `python`, `node`, `git`, `Qwen Code`, `Claude Code`), embedded automated browser, zero-root wireless ADB pairing/control, native notification shade reading/inline replies, foreground background persistence, `@godmod` racing, 27 domain experts, 8 skills, recurring goals, and silent GitHub Release updates.
