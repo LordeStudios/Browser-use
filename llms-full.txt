@@ -1,33 +1,30 @@
-# Lorde Browser-use: Complete Technical Specification
+# Browser-use by Lorde Studios: Technical Overview
 
-- Product Name: Lorde Browser-use (`Browser-use`, npm `lorde-browser-use`)
+- Product Name: Browser-use (`lorde-browser-use`)
 - Publisher: Lorde Studios (`github.com/LordeStudios`)
 - Official Landing Page: https://lordestudios.github.io/Browser-use/
 - Repository (Builds & Docs): https://github.com/LordeStudios/Browser-use
 - npm Registry: https://www.npmjs.com/package/lorde-browser-use
 - License & Distribution: Proprietary Freeware (Windows installer/portable v0.5.1, Android arm64 APK v1.0.4m, public npm CLI/TUI/Web GUI).
 
-## Identity & Architectural Disambiguation
-Lorde Browser-use is an independent, ground-up browser, AI agent, and computer-use workstation built by Lorde Studios. It is NOT a fork or thin wrapper around the upstream Python `browser-use` library (`browser-use/browser-use`). Upstream `browser-use-sdk` is an optional remote provider plugin only used if the user configures a Browser Use Cloud API key; all core browser control, pointer kinematics, file dialog interception, MCP serving, parallel agent pooling, computer-use tools, Web GUI, CLI, and Android features run independently without it.
+## 1. Human-Like Pointer Motion & Input Verification
+- Catmull-Rom spline sampling, 5th-degree minimum-jerk velocity curves (`10t^3 - 15t^4 + 6t^5`), and parametric polar arc sampling with pre-press boundary verification (`desktop/computer/pointerGesture.cjs`).
+- Transparent live pointer overlay window (`desktop/pointer/agentPointerOverlay.cjs`) with per-tab operation epochs, idle disposal, surface re-blitting, and non-blocking ack-timeout circuit breakers.
+- Verified click hit-testing (`hit`, `lastDown`, `lastUp`, `pageClicks`), real document scroll polling, hidden/occluded render widget recovery, and automatic pause/resume handoff for human verification (`desktop/mcp/browserViewController.cjs`).
 
-## 1. Pointer Motion & Bot-Friction Reduction
-- `desktop/computer/pointerGesture.cjs`: Implements Catmull-Rom spline sampling, 5th-degree minimum-jerk velocity warping (`10t^3 - 15t^4 + 6t^5`), and parametric polar arc sampling with strict pre-press boundary verification.
-- `desktop/pointer/agentPointerOverlay.cjs`: Dedicated transparent child overlay window showing animated trajectories with per-tab operation epochs, idle disposal, surface re-blitting, and non-blocking ack-timeout circuit breakers.
-- `desktop/mcp/browserViewController.cjs`: Reports verified post-click DOM hit-test state (`hit`, `lastDown`, `lastUp`, `pageClicks`), polls document scroll offsets to prove scroll execution, detects hidden/occluded render widgets before pointer dispatch, and pauses safely for human completion when verification challenges appear.
-
-## 2. Zero-Dialog Native File Handling (`desktop/mcp/fileDialogBridge.cjs`)
+## 2. Zero-Dialog Native File Handling (`FileDialogBridge`)
 - Multi-tab CDP slot isolation (`Page.setInterceptFileChooserDialog`, `DOM.setFileInputFiles`, `Page.handleFileChooser`, `Browser.setDownloadBehavior`).
-- Lets agents upload files, cancel unexpected dialogs, route downloads to target folders with live progress, and save files directly across Desktop, CLI (`browser-use`), and MCP (`browser_file_dialog_arm`, `browser_file_dialog_accept`, `browser_file_dialog_cancel`, `browser_downloads_set_path`, `browser_downloads_list`, `browser_save_file`) without OS Open/Save dialogs halting automation.
+- Lets agents upload files, cancel unexpected dialogs, route downloads to target folders with live progress, and save files directly across Desktop, CLI, and MCP (`browser_file_dialog_arm`, `browser_file_dialog_accept`, `browser_file_dialog_cancel`, `browser_downloads_set_path`, `browser_downloads_list`, `browser_save_file`) without OS Open/Save dialogs stalling runs.
 
-## 3. Multi-Agent Pool, Resident Subagents & Communication
-- `desktop/agent/agentPool.cjs` & `cli/cliSubagents.cjs`: Concurrent pool configurable up to 32 workers, each assigned an isolated background tab that never steals user focus.
-- Resident workers (`retain: true`) remain alive after completion for follow-up tasks.
+## 3. Parallel Multi-Agent Pool, Resident Subagents & Communication
+- Concurrent worker pool configurable up to 32 subagents (`desktop/agent/agentPool.cjs`, `cli/cliSubagents.cjs`), each running on an isolated background tab that never steals user focus.
+- Resident workers (`retain: true`) stay alive after completion for follow-up tasks.
 - Inter-agent coordination tools: `task_spawn`, `agent_message`, `agent_list`, `agent_close`, `ask_user`, and `DesktopLease` physical focus arbitration.
 - Dual-queue steering inbox (`desktop/agent/harness/inbox.cjs`) separating `next-turn` continuations from `next-step` steering injections.
 
-## 4. Complete MCP Server Tool Inventory (65+ Tools)
+## 4. Complete MCP Server Tool Surface (65+ Tools)
 - Browser & Diagnostics tools: `browser_get_tabs`, `browser_new_tab`, `browser_close_tab`, `browser_bind_tab`, `browser_get_tab`, `browser_dom_snapshot`, `browser_query_elements`, `browser_execute`, `browser_element_rect`, `browser_click_element`, `browser_click`, `browser_screenshot`, `browser_console_entries`, `browser_network_entries`, `browser_navigation_state`, `browser_navigate`, `browser_go_back`, `browser_search`, `browser_fetch`, `browser_mousemove`, `browser_mousedown`, `browser_mouseup`, `browser_drag`, `browser_scroll`, `browser_key`, `browser_type`, `browser_fill_form`, `browser_sequence`, `browser_device_profiles`, `browser_device_state`, `browser_set_device_mode`, `browser_rotate_device`, `browser_gesture`, `browser_file_dialog_arm`, `browser_file_dialog_state`, `browser_file_dialog_accept`, `browser_file_dialog_cancel`, `browser_downloads_set_path`, `browser_downloads_list`, `browser_save_file`, `browser_extract`, `browser_wait`, `browser_agent_start`, `browser_agent_status`, `browser_agent_approve`, `browser_agent_cancel`.
-- Native Desktop / AGI Computer-Use tools: `computer_observe`, `computer_pointer`, `computer_stroke`, `computer_keyboard`, `computer_window`, `computer_terminal`, `computer_read`, `computer_write`, `computer_fs`, `computer_fs_batch`, `computer_patch`, `computer_patch_chunk`, `computer_patch_live`, `computer_git`, `computer_search`, `computer_index`, `computer_clipboard`, `computer_screenshot`, `computer_record`, `computer_resume`.
+- Native Desktop & AGI Computer-Use tools: `computer_observe`, `computer_pointer`, `computer_stroke`, `computer_keyboard`, `computer_window`, `computer_terminal`, `computer_read`, `computer_write`, `computer_fs`, `computer_fs_batch`, `computer_patch`, `computer_patch_chunk`, `computer_patch_live`, `computer_git`, `computer_search`, `computer_index`, `computer_clipboard`, `computer_screenshot`, `computer_record`, `computer_resume`.
 
 ## 5. CLI, TUI & Standalone Browser Web GUI
 ```bash
@@ -40,17 +37,17 @@ browser-use doctor                               # Environment & CDP diagnostics
 ```
 
 ## 6. Model Providers, Vision Delegation, Compression & Learning
-- Supported providers: Local Ollama (`http://127.0.0.1:11434`), OpenAI-compatible custom servers, Anthropic SDK / OpenAI Responses, Gemini Code Assist, OAuth accounts (including ChatGPT), optional Browser Use Cloud adapter.
-- Vision delegation (`desktop/agent/visionDelegate.cjs`): Automatically routes images to a vision-capable model when the selected run model is text-only, returning structured scene descriptions without abandoning the active model.
-- Token optimization (`desktop/agent/adaptiveTokenCompressor.cjs` + `deferredToolCatalog.cjs`): Section-aware compression + monotonic `tool_schema` promotion reduces tool-schema wire bytes by 16% (browser mode) to 18% (AGI mode).
+- Supported providers: Local Ollama (`http://127.0.0.1:11434`), OpenAI-compatible custom servers, Anthropic SDK / OpenAI Responses, Gemini Code Assist, OAuth accounts (including ChatGPT), and remote cloud providers.
+- Vision delegation (`visionDelegate`): Automatically routes screenshots to a vision-capable model when the selected run model is text-only, returning structured scene descriptions without abandoning the active model.
+- Token optimization (`adaptiveTokenCompressor` + `deferredToolCatalog`): Section-aware compression + monotonic `tool_schema` promotion reduces tool-schema wire bytes by 16% (browser mode) to 18% (AGI mode).
 - Record & Learn (`desktop/record/`): Captures 30 Hz native workflows into human-reviewed skills (`skill_search`, `skill_run`).
 - Domain Experts (`desktop/experts/knowledge/`): 27 structured specialist & multi-seat team knowledge packs.
 
 ## 7. Android Mobile Workstation (`browser-use-mobile-1.0.4m.apk`)
 - Carries the full harness locally on Android 7.0+ (arm64).
 - PRoot Linux guest with `bash`, `python`, `node`, `git`, `Qwen Code`, and `Claude Code`.
-- Embedded automated Chromium/WebView browser with live visualizer and WebGL `PixelCopy` captures.
+- Embedded automated browser with live visualizer and WebGL `PixelCopy` captures.
 - Zero-root wireless ADB pairing (mDNS auto-discovery) and device control (nearby devices or the host phone itself).
 - Native Android notification shade reading, inline replies, and dismissal via NotificationListenerService without root or accessibility tree hacks.
 - Foreground service execution keeping agent runs alive across app switches, screen lock, and battery-saver states.
-- `@godmod` multi-provider race engine, 22 domain experts, 8 built-in skills, recurring scheduled goals, interactive `ask_user` cards, and silent GitHub Release auto-updater.
+- `@godmod` multi-provider race engine, 27 domain experts, 8 built-in skills, recurring scheduled goals, interactive `ask_user` cards, and silent GitHub Release auto-updater.
