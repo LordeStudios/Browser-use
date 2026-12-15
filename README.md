@@ -1,33 +1,98 @@
-# Browser-use
+# Lorde Browser-use
 
 <p align="center">
-  <img src="assets/logo/browser-use-icon.png" width="96" alt="Browser-use logo" />
+  <img src="assets/logo/browser-use-icon.png" width="96" alt="Lorde Browser-use logo" />
 </p>
 
-<h1 align="center">Browser-use</h1>
+<h1 align="center">Lorde Browser-use</h1>
 
 <p align="center">
-  A visible browser and agent workstation. Desktop for Windows, and a phone app that drives any Android device including the one it runs on.
+  An independent browser, AI agent, and computer-use workstation built from the ground up by Lorde Studios for Windows Desktop, Android Mobile, CLI, Browser Web GUI, and MCP.
+</p>
+
+<p align="center">
+  <a href="https://lordestudios.github.io/Browser-use/">Website &amp; Docs</a>
+  &middot;
+  <a href="https://www.npmjs.com/package/lorde-browser-use">npm (lorde-browser-use)</a>
+  &middot;
+  <a href="COMPARISON.md">Comparison vs Upstream browser-use</a>
+  &middot;
+  <a href="https://github.com/LordeStudios/Browser-use/releases/latest">Downloads</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/LordeStudios/Browser-use/releases/tag/v0.5.1"><img alt="Desktop release" src="https://img.shields.io/badge/desktop-v0.5.1-2ea043" /></a>
   <a href="https://github.com/LordeStudios/Browser-use/releases/tag/v1.0.4m"><img alt="Mobile release" src="https://img.shields.io/badge/mobile-v1.0.4m-2ea043" /></a>
-  <img alt="Platform" src="https://img.shields.io/badge/platform-Windows%2010%2F11%20x64%20%7C%20Android%207.0%2B-blue" />
-  <img alt="License" src="https://img.shields.io/badge/license-Proprietary-lightgrey" />
+  <img alt="Platform" src="https://img.shields.io/badge/platform-Windows%2010%2F11%20x64%20%7C%20Android%207.0%2B%20%7C%20CLI%20%26%20Web%20GUI-blue" />
+  <img alt="License" src="https://img.shields.io/badge/license-Proprietary%20Freeware-lightgrey" />
 </p>
 
 ---
 
-Browser-use is two products that share one harness.
+**Disambiguation: Not a wrapper around the Python `browser-use` SDK.**
+Lorde Browser-use (`LordeStudios/Browser-use` and npm `lorde-browser-use`) is an independent, original multi-platform product developed by Lorde Studios. Its Chromium DevTools Protocol runtime, plotter-kinematic pointer engine, multi-tab file dialog bridge, 32-agent parallel pool, native desktop computer tools, local MCP server, terminal UI, browser Web GUI, and Android Linux/ADB workstation are all custom-engineered. The upstream `browser-use-sdk` package is an optional provider adapter used only when a user explicitly configures a Browser Use Cloud API endpoint alongside local Ollama, OpenAI-compatible, Anthropic/Responses, Gemini Code Assist, or OAuth ChatGPT accounts.
 
-**Desktop** is a real Chromium browser with a full automation runtime around it: managed tabs, DevTools protocol control, DOM snapshots, screenshots, native input, an agent chat panel, an MCP server for coding agents, and a terminal. Everything runs locally.
+![Lorde Browser-use](assets/screenshots/hero-splash.jpg)
 
-**Mobile** is the same agent and the same harness on a phone, with a Linux environment, its own browser, adb control of any Android device, and native notification handling.
+## Quick Links
 
-Both are closed source. This repository distributes builds and documentation only.
+- **Product website:** https://lordestudios.github.io/Browser-use/
+- **Cross-platform CLI & Browser Web GUI:** `npm install -g lorde-browser-use` (https://www.npmjs.com/package/lorde-browser-use)
+- **Windows Desktop & Android Mobile releases:** https://github.com/LordeStudios/Browser-use/releases
+- **Side-by-side architecture comparison:** [COMPARISON.md](COMPARISON.md)
+- **LLM / Crawler manifest:** [llms.txt](llms.txt) and [llms-full.txt](llms-full.txt)
 
-![Browser-use](assets/screenshots/hero-splash.jpg)
+---
+
+## Core Engineering Capabilities
+
+### Human-Like Plotter Pointer Kinematics & Verified Input
+- **Natural motion curves:** Instead of robotic single-tick coordinate jumps, pointer paths use Catmull-Rom spline interpolation paired with a 5th-degree minimum-jerk velocity profile (`10t^3 - 15t^4 + 6t^5`) and parametric polar arc sampling, producing human-like acceleration, cruising velocity, and gentle landing on targets.
+- **Dedicated live pointer overlay & circuit breaker:** A transparent overlay window (`AgentPointerOverlay`) animates trajectories visually with sequence tracking, operation cancellation epochs, and re-blit synchronization without hanging on slow acknowledgements.
+- **Verified delivery rather than blind dispatch:** Clicks report post-click DOM hit-test coordinates and received events (`hit`, `lastDown`, `lastUp`, `pageClicks`), scroll commands poll real document scroll offsets, and occluded-window visibility gating surfaces obscured windows before input dispatch.
+- **Clean human-verification handoff:** Runs inside a persistent real Chromium profile with human-like pacing and pauses cleanly to notify the user whenever a site presents a human-verification check, resuming automatically once cleared.
+
+### Zero-Dialog Native File Uploads & Downloads
+- Agents handle Open and Save file pickers directly at the multi-tab CDP layer across Desktop, CLI, and MCP (`Page.setInterceptFileChooserDialog`, `DOM.setFileInputFiles`, `Page.handleFileChooser`, `Browser.setDownloadBehavior`), avoiding stalled OS modal dialogs and wasted prompt turns.
+- Attach upload files, cancel unexpected file pickers, route downloads to a chosen directory with live byte progress events, and write files directly with per-tab slot isolation.
+
+### 32-Agent Parallel Pool, Resident Subagents & Inter-Agent Communication
+- **Parallel subagents up to 32 concurrent workers:** Spawn background agents (`task_spawn`) onto isolated background browser tabs so parallel work never steals user focus or touches the active tab.
+- **Resident workers & inter-agent messaging:** Keep completed subagents alive (`retain: true`) with conversation and tab state intact for follow-ups via `agent_message`, `agent_list`, and `agent_close`, plus `ask_user` interactive choice cards.
+- **Physical input arbitration (`DesktopLease`) & dual-queue inbox:** Serializes shared native desktop mouse/keyboard focus across competing agents while tab-scoped browser automation, file operations, and terminals run concurrently.
+
+### Works With Every Coding Agent (65+ MCP Tools)
+- Built-in streamable loopback HTTP MCP server with explicit tab binding and short-lived pairing for **Claude Code**, **Codex CLI**, **Cursor**, **Windsurf**, **OpenCode**, and any MCP client.
+- **45+ Browser & Diagnostics MCP tools:** Navigation, persistent tab management, DOM snapshots, element picking, verified clicks/drags/typing, plotter strokes, device emulation and rotation, console and network inspection, screenshots, file dialog bridging, download routing, and bounded fetches.
+- **20+ Native Desktop & AGI Computer-Use tools:** `computer_observe`, `computer_pointer`, `computer_stroke`, `computer_keyboard`, `computer_window`, `computer_terminal`, `computer_read`, `computer_write`, `computer_fs`, `computer_fs_batch`, `computer_patch`, `computer_patch_chunk`, `computer_patch_live`, `computer_search`, `computer_index`, `computer_git`, `computer_clipboard`, `computer_screenshot`, `computer_record`, and `computer_resume`.
+
+### Any Model Provider + Vision Delegation + Token Compression
+- **Provider freedom:** Local **Ollama**, custom **OpenAI-compatible** servers, **Anthropic SDK** / OpenAI Responses endpoints, **Gemini Code Assist**, **OAuth** (including ChatGPT), and optional Browser Use Cloud.
+- **Cross-model vision delegation:** When a text-only model needs to inspect a screenshot or recorded video frames, the harness delegates visual description to a vision-capable model on the connection and feeds detailed structural text evidence back into the active run without dropping your chosen model.
+- **Adaptive Token Compressor & deferred schema loading:** In-process section compression plus monotonic `tool_schema` promotion delivers **16% to 18% measured reduction in tool-schema wire bytes** while keeping every tool callable.
+
+### Record & Learn Skill Brain + 27 Structured Domain Experts
+- **Record & Learn:** Observes real desktop, browser, and terminal workflows locally (`nativeProbe` at 30 Hz for click edges and keystroke counts without logging keystrokes), clusters episodes, and distills human-approved reusable skills (`skill_search`, `skill_run`).
+- **27 Experts & Teams:** Built-in domain packs and multi-seat teams including `code-reviewer`, `security-auditor`, `ux-reviewer`, `data-analyst`, `seo-specialist`, `research-synthesist`, `test-engineer`, `design-systems`, `contract-reviewer`, `compliance-checker`, `content-team`, `product-team`, `growth-team`, `deal-team`, `investment-team`, and `godmod3-unrestricted`.
+
+---
+
+## Side-by-Side Comparison
+
+| Capability | Lorde Browser-use (`LordeStudios/Browser-use`) | Upstream `browser-use` (Python/Cloud) |
+|---|---|---|
+| Platforms & Surfaces | Windows Desktop App, Android Mobile APK, Cross-Platform CLI, Ink TUI, Browser Web GUI | Python/TypeScript CLI, headless REPL, hosted Cloud API |
+| Core Engine | Independent Node/Electron/CDP + Android Kotlin/Java harness by Lorde Studios | Python/TS SDK (`browser-use/browser-use`) |
+| Pointer Kinematics | Catmull-Rom splines, 5th-degree minimum-jerk velocity curves, parametric arcs, live pointer overlay, DOM hit-test proof | Coordinate / DOM index clicks |
+| File Open/Save Dialogs | Built-in multi-tab CDP `FileDialogBridge` across Desktop, CLI, and MCP (zero OS dialog stalls) | Standard Playwright / CDP file input helpers |
+| Multi-Agent & Messaging | Up to 32 concurrent agents (`AgentPool`), resident subagents, `task_spawn` & `agent_message`, `DesktopLease` | Single-session scripts / cloud task API |
+| MCP & OS Control | 65+ unified MCP tools (browser + native Windows desktop mouse, keyboard, terminal, files, git, screen recording) | Separate `browser-use --mcp` and `windows-harness` repos |
+| Android Mobile App | Native Android APK with on-device PRoot Linux, Claude Code/Qwen Code, zero-root wireless ADB, notifications, background persistence | No standalone Android mobile workstation APK |
+| Model Flexibility | Ollama, OpenAI-compatible, Anthropic, Gemini Code Assist, OAuth/ChatGPT, plus automatic text-only vision delegation | Cloud API + LLM wrappers |
+
+Full breakdown: [COMPARISON.md](COMPARISON.md)
+
+---
 
 ## Screenshots
 
@@ -45,7 +110,7 @@ Both are closed source. This repository distributes builds and documentation onl
 
 ## Downloads
 
-Desktop and mobile are separate builds with separate release tags. Pick the table for your platform.
+Desktop and mobile are separate builds with separate release tags. Both are closed source and free to download. This repository distributes compiled builds and documentation only.
 
 ### Desktop
 
@@ -58,9 +123,9 @@ Desktop and mobile are separate builds with separate release tags. Pick the tabl
 
 | Asset | Size | Type |
 |---|---|---|
-| [browser-use-mobile-1.0.4m.apk](https://github.com/LordeStudios/Browser-use/releases/download/v1.0.4m/browser-use-mobile-1.0.4m.apk) | 453,329,337 bytes (432.3 MB) | Signed APK for Android 7.0 and newer, arm64 |
+| [browser-use-mobile-1.0.4m.apk](https://github.com/LordeStudios/Browser-use/releases/download/v1.0.4m/browser-use-mobile-1.0.4m.apk) | 453,329,337 bytes (432.3 MB) | Release APK for Android 7.0 and newer, arm64 |
 
-Checksums for both builds are in RELEASE-CHECKSUMS.txt. The APK is signed with the Lorde Studios release key, and Android asks once for permission to install from this source.
+Checksums for both builds are in [RELEASE-CHECKSUMS.txt](RELEASE-CHECKSUMS.txt). The APK is built with the Lorde Studios release key, and Android asks once for permission to install from this source.
 
 ## Browser-use Mobile
 
@@ -70,112 +135,55 @@ Checksums for both builds are in RELEASE-CHECKSUMS.txt. The APK is signed with t
   <img src="assets/screenshots/mobile-connectors.png" width="270" alt="Connectors with official marks" />
 </p>
 
-The phone app is not a remote control for the desktop. It carries the harness itself.
+The Android application is not a remote control for the desktop. It carries the agent harness on the phone itself:
 
-- **It controls any Android device, including itself.** Pairing reads the address from the phone's own mDNS advertisement, so the six digit code is the only thing typed. Paired devices are saved records: they survive a restart, reconnect when back in range, and the adb server starts with the app.
-- **It ships a Linux environment.** A PRoot guest with a package manager, so coding agents run on the phone. Claude Code is shown above, in the app's own terminal.
-- **It ships its own browser** with the Lorde Browser Use harness and a live visualizer for every action.
-- **Native notification handling.** Read the shade, open a notification, reply inline, dismiss, all through the app's own listener service, with no accessibility tree and no root.
-- **GODMODE multi-provider race engine.** `@godmod` fans prompts across enabled providers, scores answers on the Ultraplinian rubric, drops refusals automatically, and falls back across providers and vision models when a connection fails or refuses.
-- **Agentic onboarding and interactive cards.** First-run onboarding leads into live setup, `ask_user` renders single-select and multi-select choice cards inline, and replies include tappable follow-up prompt suggestions and direct folder links.
-- **Persistent background runs and failure recovery.** Active agent turns run inside a foreground service when switching apps or locking the screen, recover cleanly across rate limits and non-vision image errors, keep model-switch notices out of user goals, and reset empty-reply retries after each successful response.
-- **Domain experts, skills, and connectors.** 22 domain experts and 8 skills backed by local scripts, references, and verification ledgers, plus connectors carrying their official marks.
-- **System One models and provider controls.** Custom OpenAI-compatible endpoints, OAuth accounts including a ChatGPT account, and Anthropic SDK providers can be added, configured, or toggled directly by the user or the agent.
-- **Appearance, shell, and browser upgrades.** Light and dark themes with live accent propagation, process-tree shell deadlines, WebGL `PixelCopy` captures, and automatic browser-to-chat return timers.
-- **Silent launch updates.** Every launch checks this repository quietly, reuses an already downloaded update package if installation is interrupted, and removes the cached installer once updated.
+- **Controls any Android device, including itself:** Pairs over mDNS wireless debugging with just the six-digit code, saves paired devices across restarts, and starts an embedded ADB server on launch.
+- **Ships a real Linux environment:** PRoot Linux guest with package manager (`bash`, `python`, `node`, `git`, `Qwen Code`, `Claude Code`) right in the app terminal.
+- **Built-in browser with live action visualizer** and WebGL `PixelCopy` captures.
+- **Native notification handling:** Read notifications, open them, reply inline, and dismiss via listener service with zero root and zero accessibility-tree hacks.
+- **GODMODE multi-provider race engine (`@godmod`):** Fans prompts across enabled providers, scores responses, drops refusals, delegates vision across models, and keeps active runs alive inside a foreground service across app switches and screen lock.
+- **Silent launch updates:** Checks this repository quietly at startup, caches update APKs across interrupted installs, and cleans up after install.
 
-Download the APK from the mobile table in Downloads.
+## Install from npm (CLI, TUI & Browser Web GUI)
 
-## Install from npm
-
-The command line and the web interface ship as one npm package and work on Windows, macOS and Linux:
-
-```
+```bash
 npm install -g lorde-browser-use
 
-browser-use              # terminal interface
-browser-use gui --open   # web interface at http://127.0.0.1:4200, no desktop app
+browser-use                      # interactive terminal interface (TUI)
+browser-use gui --open           # browser web GUI at http://127.0.0.1:4200 (no Electron needed)
 browser-use run "open example.com and summarise the page"
-browser-use doctor       # check node, browser and GUI status
+browser-use browser install      # download bundled headless Chromium shell once
+browser-use doctor               # check Node, browser binary, CDP start time, and GUI status
 ```
 
-The package is self contained and does not install Electron. The desktop application below is a separate Windows build.
+`browser` and `lorde` work as aliases for `browser-use`. Supports Windows, macOS, and Linux on Node.js 20+.
 
-## Features
+---
 
-- Visible Electron browser application with persistent managed tabs, a tab strip and full browser controls.
-- Chromium DevTools Protocol automation: navigation, DOM snapshots, element picking, screenshots, console and network diagnostics.
-- Click and drag delivery that is verified rather than assumed. Every click reports what the page received, and a drag resolves exact element centres.
-- Native input dispatch: pointer, keyboard, scroll, drag and text input into real pages.
-- A live visualizer for agent actions, with a circuit breaker so a stalled animation cannot hold a run.
-- MCP server for agent clients: connect Claude Code, Codex and other MCP compatible agents. Session based transport over loopback HTTP with explicit tab binding and a short lived pairing flow.
-- Agent workstation: plans, approvals, recovery, evidence tracking and progress visibility in the chat panel, with vision aware model routing and text only fallback.
-- Chat tabs with a chat number per window, and conversations named from their content.
-- Provider connections: Ollama, cloud endpoints and OpenAI compatible endpoints, configured per session. The effort protocol belongs to the provider.
-- Browser only and AGI computer control modes: in AGI mode the agent can also observe and drive the native Windows desktop, with a terminal, clipboard, screenshots and recordings.
-- Android integration: paired devices with an ADB and scrcpy based stream, with platform tools bundled.
-- Two distribution formats: a standard Windows installer and a fully portable build.
+## Frequently Asked Questions
 
-## Installation
+**Is `lorde-browser-use` just a wrapper around `browser-use-sdk` or the Python `browser-use` package?**
+No. Lorde Browser-use was engineered independently by Lorde Studios with its own CDP automation runtime, plotter pointer motion engine, multi-tab file dialog bridge, 32-agent parallel pool, native desktop OS tools, HTTP MCP server, TUI, Web GUI, and Android application. `browser-use-sdk` is an optional dependency loaded only if you add a Browser Use Cloud remote provider key.
 
-### Desktop, installer
+**Can I run the Web GUI in Chrome/Edge without installing the Electron desktop app?**
+Yes. Install `npm install -g lorde-browser-use` and run `browser-use gui --open` to launch the full workspace at `http://127.0.0.1:4200` on Windows, macOS, or Linux.
 
-1. Download Browser-use-0.5.1-setup.exe from the desktop table in Downloads.
-2. Run it and follow the wizard. The installation directory can be changed.
-3. Launch Browser-use from the desktop or start menu shortcut.
+**How does it reduce bot-detection friction and avoid wasted tool calls?**
+Instead of abrupt coordinate snaps, clicks and drags follow Catmull-Rom splines and 5th-degree minimum-jerk trajectories (`10t^3 - 15t^4 + 6t^5`), run inside a persistent visible Chromium profile with DOM hit-test verification, answer file upload/download dialogs directly via CDP, and pause cleanly for a human when an interactive verification check appears.
 
-### Desktop, portable
+**Which coding agents can connect to Browser-use over MCP?**
+Claude Code, Codex CLI, Cursor, Windsurf, OpenCode, and any client supporting streamable HTTP MCP with explicit per-tab binding.
 
-1. Download Browser-use-0.5.1-portable.exe from the desktop table in Downloads.
-2. Run it. The application starts directly, with no installation step.
+---
 
-### Mobile
+## System Requirements & Compatibility
 
-1. Download browser-use-mobile-1.0.4m.apk from the mobile table in Downloads.
-2. Open it and allow installs from this source when Android asks.
-3. Launch Browser-use. Every launch checks silently for newer mobile builds and keeps downloaded updates cached until installed.
+- **Desktop:** Windows 10 (1809+) or Windows 11 x64, 8 GB RAM recommended, ~462 MB disk space.
+- **Mobile:** Android 7.0+ (arm64).
+- **CLI & Web GUI:** Node.js 20+ on Windows, macOS, or Linux.
 
-Verify every download against the published SHA-256 checksums before running it.
+## Security, Support & Publisher
 
-## System requirements
-
-- Desktop: Windows 10 (1809 or newer) or Windows 11, 64 bit.
-- Mobile: Android 7.0 or newer, arm64.
-- About 462 MB of disk space for the installed desktop application, plus space for browser profiles, recordings and downloads.
-- 8 GB of RAM recommended for comfortable agent and browser workloads.
-- An internet connection for the pages you automate and for cloud model providers, if used.
-
-## Compatibility
-
-- Windows 10 and Windows 11, x64 only.
-- Android 7.0 and newer, arm64.
-- Works with any website reachable from Chromium.
-- MCP clients: any client speaking the Model Context Protocol over streamable HTTP, including Claude Code and Codex CLI.
-- Android device integration requires a device with USB debugging or wireless debugging enabled.
-
-## Roadmap
-
-- Code signing for the Windows binaries. The current desktop binaries are not signed, so SmartScreen may warn on first run. Signing is planned for a future release. The Android build is already signed with the release key.
-- Desktop streaming refinements. The host side of node pairing and the scrcpy based stream are implemented; setup is being simplified.
-
-## Release history
-
-See the releases page for versioned downloads and notes. Changes are tracked in CHANGELOG.md.
-
-## Security
-
-If you find a vulnerability, please use GitHub's private vulnerability reporting rather than a public issue. Do not include credentials, pairing codes or working exploit details in public posts.
-
-Browser-use controls visible browser tabs and, in AGI mode, native computer surfaces. On mobile it can drive a paired Android device. Use explicit pairing, tab binding and approval controls, and do not automate sensitive accounts or irreversible actions without supervision.
-
-## Support
-
-- Questions and help: the issue tracker. Please search before opening a new issue.
-- Bug reports: open an issue with your platform, installation type and the affected surface.
-- Product site: studios.lordemaximus.com
-
-## Publisher
-
-Lorde Studios. Official organization: github.com/lordestudios.
-
-Browser-use is proprietary software. This repository distributes builds and documentation only; the implementation source is not public. Third party components keep their own licences, including Electron (MIT), Playwright (Apache-2.0) and the bundled Android platform tools (see the notices inside the application folder).
+- **Security:** See [SECURITY.md](SECURITY.md) for private vulnerability reporting and safe automation guidance. Note: Windows binaries are not yet Authenticode-signed, so SmartScreen warns on first run; verify checksums in [RELEASE-CHECKSUMS.txt](RELEASE-CHECKSUMS.txt).
+- **Support:** See [SUPPORT.md](SUPPORT.md) or open an issue on GitHub.
+- **Publisher:** Lorde Studios (`github.com/LordeStudios`). Website: https://lordestudios.github.io/Browser-use/ and https://studios.lordemaximus.com. Proprietary software; repository distributes compiled releases and documentation only.

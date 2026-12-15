@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lorde Browser-use | Independent Browser, AI Agent &amp; Computer-Use Workstation</title>
+  <meta name="description" content="Lorde Browser-use (lorde-browser-use) is an independent local browser, AI agent, and computer-use workstation across Windows, Android, CLI, Web GUI, and MCP. Human-like plotter pointer kinematics, zero-dialog file handling, 32-agent parallel subagents, and local/cloud models.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://lordestudios.github.io/Browser-use/">
+  <link rel="icon" type="image/png" href="assets/logo/browser-use-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lorde Browser-use | Browser, AI Agent &amp; Computer-Use Workstation">
+  <meta property="og:description" content="Independent multi-platform browser automation &amp; AI agent workstation for Windows, Android, CLI, Web GUI, and MCP. Human-like plotter pointer, zero-dialog uploads/downloads, 32 concurrent subagents, and 65+ MCP tools.">
+  <meta property="og:url" content="https://lordestudios.github.io/Browser-use/">
+  <meta property="og:image" content="https://lordestudios.github.io/Browser-use/assets/screenshots/hero-splash.jpg">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lorde Browser-use | Windows, Android, CLI &amp; Web GUI Workstation">
+  <meta name="twitter:description" content="Independent browser and computer-use workstation with plotter-kinematic pointer motion, zero-dialog file handling, parallel subagents, 65+ MCP tools, and an on-device Android runtime.">
+  <meta name="twitter:image" content="https://lordestudios.github.io/Browser-use/assets/screenshots/hero-splash.jpg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Lorde Browser-use",
+        "alternateName": ["Browser-use", "lorde-browser-use"],
+        "operatingSystem": "Windows 10, Windows 11, Android 7.0+, macOS, Linux",
+        "applicationCategory": "DeveloperApplication",
+        "softwareVersion": "0.5.1 / 1.0.4m",
+        "url": "https://lordestudios.github.io/Browser-use/",
+        "downloadUrl": "https://github.com/LordeStudios/Browser-use/releases/latest",
+        "installUrl": "https://www.npmjs.com/package/lorde-browser-use",
+        "screenshot": [
+          "https://lordestudios.github.io/Browser-use/assets/screenshots/main-window.png",
+          "https://lordestudios.github.io/Browser-use/assets/screenshots/mobile-terminal-claude.png",
+          "https://lordestudios.github.io/Browser-use/assets/screenshots/terminal-agent.png",
+          "https://lordestudios.github.io/Browser-use/assets/screenshots/settings-mcp.png"
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "Lorde Studios",
+          "url": "https://github.com/LordeStudios"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Independent Chromium CDP, Desktop, Mobile, CLI, and Browser Web GUI runtime",
+          "Human-like plotter pointer kinematics with Catmull-Rom splines and 5th-degree minimum-jerk curves",
+          "Zero-dialog native file uploads and download routing via multi-tab CDP interception",
+          "32-agent parallel pool with resident subagents and inter-agent messaging",
+          "65+ unified MCP tools for Claude Code, Codex CLI, Cursor, and Windsurf",
+          "Full Android APK carrying PRoot Linux (bash, Python, Node, Git, Qwen Code, Claude Code) and wireless ADB",
+          "Ollama, OpenAI-compatible, Anthropic SDK, Gemini Code Assist, OAuth, vision delegation, and token compression"
+        ],
+        "description": "Independent local browser, AI agent, and computer-use workstation for Windows Desktop, Android Mobile, CLI, Ink TUI, Browser Web GUI, and MCP."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is lorde-browser-use a wrapper around browser-use-sdk or Python browser-use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Lorde Browser-use is engineered independently by Lorde Studios with its own Chromium DevTools Protocol engine, plotter pointer kinematics, multi-tab file dialog bridge, 32-agent parallel pool, native desktop computer tools, MCP server, TUI, Web GUI, and Android runtime. browser-use-sdk is only an optional remote provider adapter."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I run the Browser-use Web GUI in my own browser without Electron?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Install npm install -g lorde-browser-use on Windows, macOS, or Linux and run browser-use gui --open to serve the full workspace at http://127.0.0.1:4200 backed by the CLI runtime."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Lorde Browser-use handle native Open/Save file dialogs and bot detection friction?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "FileDialogBridge intercepts Open pickers and download targets directly over CDP so agents never stall on OS modals. Pointer trajectories use Catmull-Rom splines, 5th-degree minimum-jerk velocity profiles, visible render gating, and transparent pointer overlays inside a persistent Chromium profile, pausing cleanly for a human whenever verification challenges appear."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it run natively on Android without a desktop host?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The Android APK runs the full harness on-device alongside a PRoot Linux environment, its own automated browser, zero-root wireless ADB device control, native notification reading and inline replies, and foreground background persistence."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --surface: #13151d;
+      --surface-2: #1a1d28;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #c8ff00;
+      --accent-ink: #090a0d;
+      --link: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--link); }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    header.nav {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 12, 16, 0.92);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 20px; flex-wrap: wrap; font-size: 0.92rem; }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .nav-links a:hover { color: var(--text); }
+
+    .hero { padding: 56px 0 44px; border-bottom: 1px solid var(--border); }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; }
+    .badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(200, 255, 0, 0.08);
+      border: 1px solid rgba(200, 255, 0, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: 2.6rem; line-height: 1.12; margin: 0 0 16px; letter-spacing: -0.02em; }
+    .lead { font-size: 1.08rem; color: #d1d5db; margin: 0 0 22px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--surface);
+    }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .btn-primary:hover { background: #b8ef00; }
+    .btn:hover { border-color: rgba(255, 255, 255, 0.28); }
+    .npm-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9rem;
+      overflow-x: auto;
+      color: #e5e7eb;
+    }
+    .hero-img { width: 100%; border-radius: 12px; border: 1px solid var(--border); display: block; }
+
+    .callout {
+      margin-top: 28px;
+      background: var(--surface);
+      border-left: 4px solid var(--accent);
+      padding: 16px 20px;
+      border-radius: 8px;
+      font-size: 0.96rem;
+      color: #e5e7eb;
+    }
+
+    section { padding: 52px 0; border-bottom: 1px solid var(--border); }
+    h2 { font-size: 1.75rem; margin: 0 0 10px; letter-spacing: -0.015em; }
+    .section-intro { color: var(--muted); max-width: 70ch; margin: 0 0 28px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1.08rem; color: #fff; }
+    .card p { margin: 0; color: #cbd5e1; font-size: 0.94rem; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.93rem; background: var(--surface); }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-2); color: #fff; font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .shot { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .shot img { width: 100%; height: 220px; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
+    .shot figcaption { padding: 12px 14px; font-size: 0.9rem; color: #d1d5db; }
+
+    .mobile-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+    .mobile-row img { width: 100%; border-radius: 10px; border: 1px solid var(--border); display: block; }
+
+    .faq-item { margin-bottom: 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; }
+    .faq-item h3 { margin: 0 0 6px; font-size: 1.04rem; }
+    .faq-item p { margin: 0; color: #d1d5db; font-size: 0.95rem; }
+
+    footer { padding: 36px 0 48px; color: var(--muted); font-size: 0.9rem; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 10px; }
+    @media (max-width: 840px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 2rem; }
+      .mobile-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <img src="assets/logo/browser-use-icon.png" width="28" height="28" alt="Lorde Browser-use icon">
+        <span>Lorde Browser-use</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#capabilities">Capabilities</a>
+        <a href="#comparison">Comparison</a>
+        <a href="#downloads">Downloads</a>
+        <a href="#cli">CLI &amp; Web GUI</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/LordeStudios/Browser-use">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="container hero">
+      <div class="hero-grid">
+        <div>
+          <span class="badge">Free Closed-Source Workstation by Lorde Studios</span>
+          <h1>Lorde Browser-use</h1>
+          <p class="lead">
+            An independent local browser, AI agent, and computer-use workstation built from the ground up for <strong>Windows Desktop</strong>, <strong>Android Mobile</strong>, <strong>CLI &amp; Ink TUI</strong>, <strong>Browser Web GUI</strong>, and <strong>MCP</strong>.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://github.com/LordeStudios/Browser-use/releases/download/v0.5.1/Browser-use-0.5.1-setup.exe">Download Windows v0.5.1</a>
+            <a class="btn" href="https://github.com/LordeStudios/Browser-use/releases/download/v1.0.4m/browser-use-mobile-1.0.4m.apk">Download Android APK v1.0.4m</a>
+            <a class="btn" href="https://www.npmjs.com/package/lorde-browser-use">npm Package</a>
+          </div>
+          <div class="npm-box">npm install -g lorde-browser-use &nbsp;&amp;&amp;&nbsp; browser-use gui --open</div>
+        </div>
+        <div>
+          <img class="hero-img" src="assets/screenshots/hero-splash.jpg" alt="Lorde Browser-use workstation overview">
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Architectural Disambiguation:</strong> Lorde Browser-use (<code>LordeStudios/Browser-use</code>, npm <code>lorde-browser-use</code>) is <strong>not a wrapper</strong> around the upstream Python <code>browser-use</code> package. Its CDP control loop, plotter pointer kinematics engine, multi-tab file dialog bridge, 32-agent parallel pool, native desktop computer tools, MCP server, Ink TUI, Web GUI, and Android PRoot Linux / ADB workstation are original systems engineered by Lorde Studios. Upstream <code>browser-use-sdk</code> is included solely as an optional remote provider adapter alongside local Ollama, OpenAI-compatible, Anthropic/Responses, Gemini Code Assist, and OAuth ChatGPT accounts.
+      </div>
+    </div>
+
+    <section id="capabilities" class="container">
+      <h2>Engineered Capabilities</h2>
+      <p class="section-intro">Every core subsystem ships in the Desktop app, Android APK, and cross-platform CLI/Web GUI package.</p>
+      <div class="grid-3">
+        <article class="card">
+          <h3>Human-Like Plotter Pointer Kinematics</h3>
+          <p>Routes cursor motion through Catmull-Rom splines, 5th-degree minimum-jerk velocity curves (10t^3 - 15t^4 + 6t^5), and parametric arcs inside a dedicated transparent pointer overlay with DOM hit-test confirmation, occlusion detection, and clean human-verification handoff.</p>
+        </article>
+        <article class="card">
+          <h3>Zero-Dialog File Uploads &amp; Downloads</h3>
+          <p><code>FileDialogBridge</code> intercepts file pickers and downloads directly via multi-tab CDP, so agents attach uploads, cancel unwanted modals, and route saved files across Desktop, CLI, and MCP without blocking on OS Open/Save dialogs.</p>
+        </article>
+        <article class="card">
+          <h3>32-Agent Pool &amp; Subagent Messaging</h3>
+          <p>Spawn concurrent background subagents onto isolated background tabs that never steal user focus. Resident workers stay alive for follow-ups via <code>task_spawn</code>, <code>agent_message</code>, <code>agent_list</code>, and <code>DesktopLease</code> physical input arbitration.</p>
+        </article>
+        <article class="card">
+          <h3>Works With Every Agent (65+ MCP Tools)</h3>
+          <p>Streamable loopback HTTP MCP server with short-lived pairing and explicit tab binding for Claude Code, Codex CLI, Cursor, Windsurf, and OpenCode, exposing 45+ browser tools and 20+ native desktop OS tools.</p>
+        </article>
+        <article class="card">
+          <h3>Any Model + Auto Vision Delegation</h3>
+          <p>Use local Ollama, custom OpenAI-compatible APIs, Anthropic/Responses, Gemini Code Assist, or OAuth ChatGPT. When a text-only model needs to inspect a screenshot, <code>visionDelegate</code> automatically routes the image to a vision model and feeds back text evidence.</p>
+        </article>
+        <article class="card">
+          <h3>Token Compression + 27 Experts &amp; Record</h3>
+          <p>Adaptive Token Compressor + monotonic <code>tool_schema</code> loading cut tool-schema wire bytes by 16% to 18%. Pair with 30 Hz Record &amp; Learn skill capture and 27 specialist expert &amp; multi-seat team packs.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="comparison" class="container">
+      <h2>Lorde Browser-use vs Upstream <code>browser-use</code></h2>
+      <p class="section-intro">Verified technical comparison across architecture, pointer physics, file handling, multi-agent orchestration, and platforms.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Attribute</th>
+              <th>Lorde Browser-use (Lorde Studios)</th>
+              <th>Upstream browser-use (Python/Cloud)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Core Architecture</td>
+              <td>Independent TypeScript/Node/Electron + Android Kotlin/Java harness built by Lorde Studios</td>
+              <td>Python/TypeScript SDK + hosted Cloud API</td>
+            </tr>
+            <tr>
+              <td>Surfaces</td>
+              <td>Windows Desktop app, Android APK, Cross-platform CLI, Ink TUI, Browser Web GUI</td>
+              <td>Terminal CLI, Python/TS REPL, Cloud API</td>
+            </tr>
+            <tr>
+              <td>Pointer Kinematics</td>
+              <td>Catmull-Rom splines, 5th-degree minimum-jerk velocity, parametric arcs, live pointer overlay, DOM hit-test verification</td>
+              <td>Direct coordinate or DOM index dispatch</td>
+            </tr>
+            <tr>
+              <td>Native File Dialogs</td>
+              <td>Multi-tab CDP <code>FileDialogBridge</code> across Desktop, CLI, and MCP with zero OS picker stalls</td>
+              <td>Standard Playwright / CDP input handlers</td>
+            </tr>
+            <tr>
+              <td>Multi-Agent &amp; Messaging</td>
+              <td>Up to 32 concurrent agents (<code>AgentPool</code>), resident workers, <code>task_spawn</code> &amp; <code>agent_message</code>, <code>DesktopLease</code></td>
+              <td>Single-session scripts / cloud task runner</td>
+            </tr>
+            <tr>
+              <td>MCP &amp; OS Automation</td>
+              <td>65+ unified MCP tools (Chromium CDP + native mouse, keyboard, terminal, patch, git, screen recording)</td>
+              <td>Separate <code>browser-use --mcp</code> and <code>windows-harness</code> repos</td>
+            </tr>
+            <tr>
+              <td>Android Mobile App</td>
+              <td>Full on-device APK with PRoot Linux, Claude Code/Qwen Code, zero-root wireless ADB, notification replies, background persistence</td>
+              <td>No standalone Android mobile app</td>
+            </tr>
+            <tr>
+              <td>Models &amp; Vision</td>
+              <td>Ollama, OpenAI-compatible, Anthropic, Gemini Code Assist, OAuth/ChatGPT + automatic vision delegation</td>
+              <td>Cloud models + API adapters</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="downloads" class="container">
+      <h2>Downloads &amp; Mobile Workstation</h2>
+      <p class="section-intro">Desktop, Mobile, and CLI/Web GUI are free closed-source distributions from Lorde Studios.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Platform</th>
+              <th>Package / Artifact</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Windows 10/11 (x64)</td>
+              <td><a href="https://github.com/LordeStudios/Browser-use/releases/download/v0.5.1/Browser-use-0.5.1-setup.exe">Browser-use-0.5.1-setup.exe</a></td>
+              <td>145.2 MB installer with desktop &amp; start menu shortcuts</td>
+            </tr>
+            <tr>
+              <td>Windows 10/11 (x64)</td>
+              <td><a href="https://github.com/LordeStudios/Browser-use/releases/download/v0.5.1/Browser-use-0.5.1-portable.exe">Browser-use-0.5.1-portable.exe</a></td>
+              <td>145.0 MB portable executable (runs without install)</td>
+            </tr>
+            <tr>
+              <td>Android 7.0+ (arm64)</td>
+              <td><a href="https://github.com/LordeStudios/Browser-use/releases/download/v1.0.4m/browser-use-mobile-1.0.4m.apk">browser-use-mobile-1.0.4m.apk</a></td>
+              <td>432.3 MB APK with release key, PRoot Linux, browser, wireless ADB, notifications, and <code>@godmod</code></td>
+            </tr>
+            <tr>
+              <td>Windows / macOS / Linux CLI</td>
+              <td><a href="https://www.npmjs.com/package/lorde-browser-use">lorde-browser-use (npm)</a></td>
+              <td><code>npm install -g lorde-browser-use</code> (CLI, Ink TUI, and Web GUI)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="gallery" style="margin-top:24px;">
+        <figure class="shot">
+          <img src="assets/screenshots/settings-mcp.png" alt="MCP server tab binding and pairing interface">
+          <figcaption><strong>Secure MCP pairing:</strong> Bind coding agents and browser tabs with explicit host permissions.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/screenshots/settings-providers.png" alt="AI providers configuration panel">
+          <figcaption><strong>Provider routing:</strong> Connect Ollama, Anthropic, OpenAI-compatible servers, and OAuth accounts.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/screenshots/terminal-agent.png" alt="Built-in terminal with live AI coding session">
+          <figcaption><strong>Agent terminal:</strong> Integrated terminal session with browser and OS tools.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/screenshots/screen-recorder.png" alt="Desktop screen and tab recorder">
+          <figcaption><strong>Screen recorder:</strong> Capture windows, tabs, and workflows into reusable skills.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/screenshots/android-devices.jpg" alt="Android device streaming over ADB and scrcpy">
+          <figcaption><strong>Android device streaming:</strong> Control real phones over ADB and scrcpy from desktop.</figcaption>
+        </figure>
+      </div>
+
+      <div class="mobile-row">
+        <img src="assets/screenshots/mobile-terminal-claude.png" alt="Claude Code running inside Browser-use Mobile Linux terminal">
+        <img src="assets/screenshots/mobile-experts.png" alt="Browser-use Mobile domain experts library">
+        <img src="assets/screenshots/mobile-connectors.png" alt="Browser-use Mobile connectors screen">
+      </div>
+    </section>
+
+    <section id="cli" class="container">
+      <h2>CLI &amp; Standalone Browser Web GUI</h2>
+      <p class="section-intro">Run the full workspace headless, in your terminal, or inside your own web browser without installing Electron.</p>
+      <div class="npm-box">
+npm install -g lorde-browser-use<br>
+browser-use                                      # interactive Ink TUI<br>
+browser-use gui --open                           # browser Web GUI at http://127.0.0.1:4200<br>
+browser-use run "open example.com and audit it"  # one-shot agent run<br>
+browser-use browser install                      # download bundled Chromium headless shell<br>
+browser-use doctor                               # verify Node, browser binary, and CDP readiness
+      </div>
+    </section>
+
+    <section id="faq" class="container">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>Is Lorde Browser-use a wrapper built on top of the Python browser-use SDK?</h3>
+        <p>No. Lorde Browser-use is engineered independently by Lorde Studios. Its Chromium CDP bridge, plotter pointer kinematics engine, zero-dialog file bridge, 32-agent parallel pool, native OS computer tools, MCP server, TUI, Web GUI, and Android application are original code. The upstream <code>browser-use-sdk</code> package is optional and used only when connecting a Browser Use Cloud remote provider key.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How does it reduce bot-detection friction compared to basic click automation?</h3>
+        <p>Motion trajectories use Catmull-Rom spline curves and 5th-degree minimum-jerk velocity warping paired with a persistent Chromium browser profile, live visual pointer confirmation, and DOM hit-test checks. When an interactive human-verification prompt appears, the run pauses cleanly for your hand and resumes automatically once verified.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How does file upload and download automation work without freezing on OS dialogs?</h3>
+        <p><code>FileDialogBridge</code> intercepts file choosers and download events directly per tab over CDP across Desktop, CLI, and MCP, letting agents attach files, cancel pickers, and route downloads to chosen folders immediately.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Where can I inspect machine-readable documentation for AI tools and crawlers?</h3>
+        <p>See <a href="llms.txt">llms.txt</a>, <a href="llms-full.txt">llms-full.txt</a>, <a href="https://github.com/LordeStudios/Browser-use/blob/main/COMPARISON.md">COMPARISON.md</a>, and <a href="https://github.com/LordeStudios/Browser-use/blob/main/RELEASE-CHECKSUMS.txt">RELEASE-CHECKSUMS.txt</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div class="footer-links">
+      <a href="https://github.com/LordeStudios/Browser-use">GitHub Repository</a>
+      <a href="https://github.com/LordeStudios/Browser-use/releases">Releases</a>
+      <a href="https://www.npmjs.com/package/lorde-browser-use">npm (lorde-browser-use)</a>
+      <a href="llms.txt">llms.txt</a>
+      <a href="llms-full.txt">llms-full.txt</a>
+      <a href="sitemap.xml">sitemap.xml</a>
+    </div>
+    <p>&copy; 2026 Lorde Studios. Proprietary freeware: compiled releases and documentation are published in this repository.</p>
+  </footer>
+</body>
+</html>
